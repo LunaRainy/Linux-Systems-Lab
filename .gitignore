@@ -1,0 +1,14 @@
+/build/
+/.local/
+__pycache__/
+*.py[cod]
+*.gcda
+*.gcno
+*.gcov
+*.core
+core
+/progress/progress.json
+/progress/learning-log.md
+/progress/reports/
+/benchmarks/results/
+/coverage/
