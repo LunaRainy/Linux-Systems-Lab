@@ -1,0 +1,12 @@
+{
+  "config": {
+    "default": true,
+    // Chinese paragraphs and API/source tables need not wrap at 80 columns.
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD029": { "style": "ordered" },
+    "MD033": { "allowed_elements": ["details", "summary"] }
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["build/**", ".git/**", ".local/**", "coverage/**", "progress/reports/**"]
+}

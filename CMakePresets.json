@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {"major": 3, "minor": 22, "patch": 0},
+  "configurePresets": [
+    {"name": "debug", "generator": "Unix Makefiles", "binaryDir": "${sourceDir}/build/debug", "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}},
+    {"name": "release", "inherits": "debug", "binaryDir": "${sourceDir}/build/release", "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}},
+    {"name": "asan", "inherits": "debug", "binaryDir": "${sourceDir}/build/asan", "cacheVariables": {"LSL_ASAN": "ON"}},
+    {"name": "tsan", "inherits": "debug", "binaryDir": "${sourceDir}/build/tsan", "cacheVariables": {"LSL_TSAN": "ON"}},
+    {"name": "coverage", "inherits": "debug", "binaryDir": "${sourceDir}/build/coverage", "cacheVariables": {"LSL_COVERAGE": "ON"}}
+  ],
+  "buildPresets": [
+    {"name": "debug", "configurePreset": "debug"},
+    {"name": "release", "configurePreset": "release"},
+    {"name": "asan", "configurePreset": "asan"},
+    {"name": "tsan", "configurePreset": "tsan"},
+    {"name": "coverage", "configurePreset": "coverage"}
+  ],
+  "testPresets": [
+    {"name": "debug", "configurePreset": "debug", "output": {"outputOnFailure": true}, "filter": {"include": {"label": "infrastructure"}}},
+    {"name": "asan", "configurePreset": "asan", "output": {"outputOnFailure": true}, "filter": {"include": {"label": "infrastructure"}}},
+    {"name": "tsan", "configurePreset": "tsan", "output": {"outputOnFailure": true}, "filter": {"include": {"label": "thread"}}}
+  ]
+}

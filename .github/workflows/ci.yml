@@ -1,0 +1,86 @@
+name: Repository infrastructure
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infrastructure-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.os }} / ${{ matrix.compiler }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check environment
+        run: make doctor
+      - name: Check Python syntax and metadata
+        run: |
+          python3 -m compileall -q tools tests labs
+          python3 tools/lab.py audit
+      - name: Configure C17 Debug
+        run: cmake --preset debug -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - name: Build examples, infrastructure and learner skeletons
+        run: cmake --build --preset debug --parallel 2
+      - name: Run repository tests and runnable examples
+        run: ctest --test-dir build/debug --output-on-failure --no-tests=error -L infrastructure
+      - name: Validate Release configuration and build
+        run: |
+          cmake --preset release -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+          cmake --build --preset release --parallel 2
+      - name: Run Python infrastructure tests
+        run: python3 -m unittest discover -s tests/infrastructure -v
+
+  markdown:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check Markdown
+        run: npx --yes markdownlint-cli2@0.17.2
+
+  asan-ubsan:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      CC: gcc
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset asan
+      - run: cmake --build --preset asan --parallel 2
+      - name: Check supported runnable infrastructure with ASan and UBSan
+        run: ctest --test-dir build/asan --output-on-failure --no-tests=error -L infrastructure
+
+  tsan:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      CC: gcc
+      TSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset tsan
+      - run: cmake --build --preset tsan --parallel 2
+      - name: Check thread infrastructure with TSan
+        # A runtime initialization failure is a failure with its real diagnostic.
+        # Do not change the host's ASLR/sysctl settings or suppress this result.
+        run: ctest --test-dir build/tsan --output-on-failure --no-tests=error -R '^infra\.threads$'
