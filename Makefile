@@ -11,8 +11,10 @@ doctor list infrastructure acceptance capstone test-capstone:
 	$(PYTHON) tools/lab.py $@ --preset $(PRESET)
 progress:
 	$(PYTHON) tools/progress.py status
-info build run test asan tsan valgrind debug bench:
+info build run test asan tsan valgrind bench:
 	$(PYTHON) tools/lab.py $@ --lab '$(LAB)' --preset $(PRESET)
+debug:
+	$(PYTHON) tools/lab.py debug --lab '$(LAB)' --preset $(PRESET) $(if $(CASE),--case '$(CASE)',)
 verify:
 	$(PYTHON) tools/lab.py verify --phase '$(PHASE)' --preset $(PRESET)
 audit:

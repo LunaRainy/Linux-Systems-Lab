@@ -38,6 +38,8 @@ jobs:
         run: cmake --build --preset debug --parallel 2
       - name: Run repository tests and runnable examples
         run: ctest --test-dir build/debug --output-on-failure --no-tests=error -L infrastructure
+      - name: Execute learner tests and verify honest TODO rejection or implementation
+        run: ctest --test-dir build/debug --output-on-failure --no-tests=error -L '^contract$'
       - name: Validate Release configuration and build
         run: |
           cmake --preset release -DLSL_WERROR=ON

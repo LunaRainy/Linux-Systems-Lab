@@ -4,6 +4,7 @@ include =
     */tools/*.py
     */tests/support.py
     */tests/session.py
+    */tests/network.py
     */tests/bench.py
     */tests/large.py
     */benchmarks/*.py

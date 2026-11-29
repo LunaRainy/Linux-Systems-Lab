@@ -29,7 +29,7 @@ class StandaloneBuildTests(unittest.TestCase):
             (base / "examples").mkdir()
             shutil.copy2(ROOT / "examples/lab01.c", base / "examples/lab01.c")
             (base / "tools").mkdir()
-            for name in ("check_example.py", "check_skeleton.py"):
+            for name in ("check_example.py", "check_skeleton.py", "check_acceptance.py", "progress.py"):
                 shutil.copy2(ROOT / "tools" / name, base / "tools" / name)
             build = base / "build"
             self.command("cmake", "-S", isolated, "-B", build,
@@ -39,10 +39,13 @@ class StandaloneBuildTests(unittest.TestCase):
                                    "--show-only=json-v1", "--no-tests=error")
             tests = json.loads(listing.stdout)["tests"]
             self.assertEqual({item["name"] for item in tests},
-                             {"infra.example01", "infra.skeleton01", "acceptance.lab01"})
+                             {"infra.example01", "infra.skeleton01", "acceptance.lab01", "contract.lab01"})
             run = self.command("ctest", "--test-dir", build, "-L", "infrastructure",
                                "--output-on-failure", "--no-tests=error")
             self.assertIn("2 tests", run.stdout)
+            contract = self.command('ctest','--test-dir',build,'-L','^contract$',
+                                    '--output-on-failure','--no-tests=error')
+            self.assertIn('1 test',contract.stdout)
 
 
 if __name__ == "__main__":

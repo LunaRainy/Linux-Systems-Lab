@@ -28,6 +28,7 @@ make asan LAB=07                 # 独立 ASan/UBSan 构建+学生验收
 make tsan LAB=25                 # 独立 TSan 构建+学生验收
 make valgrind LAB=07             # 普通 Debug 构建
 make debug LAB=41
+make debug LAB=41 CASE=f41-index   # 选择隔离故障；案例id见lab.json
 make bench LAB=45
 make capstone
 make test-capstone                # 综合工程核心保留给学习者，应失败
@@ -43,6 +44,8 @@ ctest --test-dir build/standalone01 -L infrastructure --output-on-failure
 ```
 
 具体目录名以 `make list` 与 `lab.json` 为准。直接运行不带标签的 `ctest` 会同时执行基础设施及学生验收，初始失败是预期，但应读取具体诊断区分真实缺陷。CI 使用独立标签验证仓库，不把学生测试强制转成成功。
+
+CI 还执行 `ctest --test-dir build/debug -L '^contract$' --output-on-failure --no-tests=error`：实际运行每个实验的验收，初始骨架必须被拒绝，且测试框架不能导入失败或少执行声明的测试；源码已改为实现时则必须严格通过。这个标签报告的是“验收合同有效”，不把未实现代码标为实验通过，也不写学习进度。
 
 ## 学习方式
 

@@ -121,6 +121,7 @@ def main(argv=None):
     parser.add_argument("command", choices=("doctor", "list", "info", "build", "run", "test", "asan", "tsan", "valgrind", "debug", "bench", "verify", "infrastructure", "acceptance", "capstone", "test-capstone", "audit"))
     parser.add_argument("--lab")
     parser.add_argument("--phase")
+    parser.add_argument("--case", help="debug时选择实验元数据中的故障案例id")
     parser.add_argument("--preset", choices=("debug", "release", "asan", "tsan", "coverage"), default="debug")
     parser.add_argument("--complete", action="store_true", help="审计时强制50个实验齐全")
     args = parser.parse_args(argv)
@@ -154,7 +155,7 @@ def main(argv=None):
                 run(["ctest", "--test-dir", f"build/{args.preset}", "-R", regex, "--output-on-failure", "--no-tests=error"])
             else:
                 build(args.preset)
-                label = "infrastructure" if args.command == "infrastructure" else "acceptance"
+                label = "infrastructure" if args.command == "infrastructure" else "(acceptance|capstone-acceptance)"
                 run(["ctest", "--test-dir", f"build/{args.preset}", "-L", f"^{label}$", "--output-on-failure", "--no-tests=error"])
             return 0
         if not args.lab:
@@ -171,6 +172,14 @@ def main(argv=None):
         if args.command in ("asan", "tsan", "valgrind", "debug", "bench") and args.command not in meta["capabilities"]:
             reason = meta.get(args.command + "_reason", f"适用工具: {meta['capabilities']}")
             raise ValueError(f"Lab {lab_id} 不支持自动 {args.command}：{reason}")
+        if args.command == 'debug' and meta.get('debug_cases'):
+            cases = meta['debug_cases']
+            selected = next((case for case in cases if case['id'] == args.case), None) if args.case else cases[0]
+            if selected is None:
+                raise ValueError('有效故障案例: ' + ', '.join(case['id'] for case in cases))
+            build(preset, selected['target'])
+            run(['gdb', '--args', ROOT/'build'/preset/'debugging'/selected['target']])
+            return 0
         if args.command == "bench":
             script = meta["path"] / "tests/bench.py"
             if not script.is_file():

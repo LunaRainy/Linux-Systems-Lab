@@ -58,3 +58,6 @@ set_tests_properties(infra.audit PROPERTIES WORKING_DIRECTORY ${CMAKE_SOURCE_DIR
 if(EXISTS ${CMAKE_SOURCE_DIR}/capstone/CMakeLists.txt)
   add_subdirectory(capstone)
 endif()
+if(EXISTS ${CMAKE_SOURCE_DIR}/debugging/CMakeLists.txt)
+  add_subdirectory(debugging)
+endif()

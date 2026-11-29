@@ -166,6 +166,19 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(lab.main(["debug", "--lab", "01"]), 0)
         self.assertEqual(self.run.call_args.args[0][0], "gdb")
 
+    def test_debug_selects_isolated_fault_target(self):
+        self.meta['debug_cases']=[dict(id='fault-one',target='fault_one'),dict(id='fault-two',target='fault_two')]
+        self.assertEqual(lab.main(['debug','--lab','01']),0)
+        self.build.assert_called_with('debug','fault_one')
+        self.assertEqual(lab.main(['debug','--lab','01','--case','fault-two']),0)
+        self.build.assert_called_with('debug','fault_two')
+        self.assertEqual(self.run.call_args.args[0][-1].parent.name,'debugging')
+
+    def test_debug_unknown_case_rejected(self):
+        self.meta['debug_cases']=[dict(id='fault-one',target='fault_one')]
+        self.assertEqual(lab.main(['debug','--lab','01','--case','bad']),1)
+        self.build.assert_not_called()
+
     def test_valgrind_separate_build(self):
         self.assertEqual(lab.main(["valgrind", "--lab", "01", "--preset", "asan"]), 1)
         self.assertEqual(lab.main(["valgrind", "--lab", "01"]), 0)
@@ -209,7 +222,8 @@ class CommandTests(unittest.TestCase):
     def test_infrastructure_and_acceptance_labels(self):
         for name in ("infrastructure", "acceptance"):
             self.assertEqual(lab.main([name]), 0)
-            self.assertIn(f"^{name}$", self.run.call_args.args[0])
+            expected='^infrastructure$' if name=='infrastructure' else '^(acceptance|capstone-acceptance)$'
+            self.assertIn(expected, self.run.call_args.args[0])
 
     def test_capstone_dispatch(self):
         self.assertEqual(lab.main(["capstone"]), 0)
