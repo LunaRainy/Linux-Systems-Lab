@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "43",
+  "phase": "09",
+  "title": "系统调用与资源泄漏",
+  "slug": "resource-investigation",
+  "prerequisites": [
+    "13",
+    "41"
+  ],
+  "example": "examples/lab43.c",
+  "example_expected": "example43: owned descriptor acquired",
+  "tests": [
+    "test_same_process_fd_baseline_is_restored",
+    "test_reopen_has_independent_offset_and_no_fd_growth",
+    "test_pipe_eof_is_not_left_blocked",
+    "test_all_owned_children_are_reaped",
+    "test_scan_checksum_and_batched_syscall_count",
+    "test_invalid_command_reports_usage_failure"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "valgrind"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "session"
+    ],
+    "stdin": "fd 20\nquit\n"
+  },
+  "debug_cases": [
+    {
+      "id": "f43-fd-leak",
+      "target": "fault_f43_fd_leak"
+    },
+    {
+      "id": "f43-reopen",
+      "target": "fault_f43_reopen"
+    },
+    {
+      "id": "f43-blocked-read",
+      "target": "fault_f43_blocked_read"
+    },
+    {
+      "id": "f43-zombie",
+      "target": "fault_f43_zombie"
+    },
+    {
+      "id": "f43-syscalls",
+      "target": "fault_f43_syscalls"
+    }
+  ]
+}

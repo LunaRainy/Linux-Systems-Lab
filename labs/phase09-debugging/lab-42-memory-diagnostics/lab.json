@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "42",
+  "phase": "09",
+  "title": "内存错误检测",
+  "slug": "memory-diagnostics",
+  "prerequisites": [
+    "27",
+    "41"
+  ],
+  "example": "examples/lab42.c",
+  "example_expected": "example42: zero=0",
+  "tests": [
+    "test_heap_boundary_and_rejection",
+    "test_stack_buffer_exact_capacity",
+    "test_lifetime_result_is_read_while_owned",
+    "test_release_has_one_observable_completion",
+    "test_integer_overflow_is_rejected",
+    "test_leak_workload_is_bounded_and_releases",
+    "test_dynamic_memory_checker_on_release_and_leak_paths"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "valgrind"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "leak",
+      "4"
+    ],
+    "stdin": ""
+  },
+  "debug_cases": [
+    {
+      "id": "f42-heap",
+      "target": "fault_f42_heap"
+    },
+    {
+      "id": "f42-stack",
+      "target": "fault_f42_stack"
+    },
+    {
+      "id": "f42-uaf",
+      "target": "fault_f42_uaf"
+    },
+    {
+      "id": "f42-double-free",
+      "target": "fault_f42_double_free"
+    },
+    {
+      "id": "f42-leak",
+      "target": "fault_f42_leak"
+    },
+    {
+      "id": "f42-integer",
+      "target": "fault_f42_integer"
+    }
+  ]
+}

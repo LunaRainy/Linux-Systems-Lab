@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "45",
+  "phase": "09",
+  "title": "性能分析与优化",
+  "slug": "performance-investigation",
+  "prerequisites": [
+    "09",
+    "30",
+    "44"
+  ],
+  "example": "examples/lab45.c",
+  "example_expected": "example45: checksum=",
+  "tests": [
+    "test_results_match_independent_workload_oracle",
+    "test_raw_samples_and_summary_are_consistent",
+    "test_minimum_repetition_and_resource_limits",
+    "test_invalid_kind_variant_and_arity",
+    "test_allocation_and_lock_paths_preserve_same_work",
+    "test_wait_path_has_bounded_completion",
+    "test_syscall_optimization_reduces_real_reads"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "valgrind",
+    "bench"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "allocation",
+      "optimized",
+      "31",
+      "5"
+    ],
+    "stdin": ""
+  },
+  "debug_cases": [
+    {
+      "id": "f45-cpu",
+      "target": "fault_f45_cpu"
+    },
+    {
+      "id": "f45-syscall",
+      "target": "fault_f45_syscall"
+    },
+    {
+      "id": "f45-allocation",
+      "target": "fault_f45_allocation"
+    },
+    {
+      "id": "f45-lock",
+      "target": "fault_f45_lock"
+    },
+    {
+      "id": "f45-cache",
+      "target": "fault_f45_cache"
+    },
+    {
+      "id": "f45-busywait",
+      "target": "fault_f45_busywait"
+    }
+  ]
+}

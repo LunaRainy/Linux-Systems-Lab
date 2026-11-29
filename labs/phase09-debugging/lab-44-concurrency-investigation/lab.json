@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "44",
+  "phase": "09",
+  "title": "并发程序调试",
+  "slug": "concurrency-investigation",
+  "prerequisites": [
+    "25",
+    "41"
+  ],
+  "example": "examples/lab44.c",
+  "example_expected": "example44: mutex attributes inspected",
+  "tests": [
+    "test_race_repair_under_unique_id_load",
+    "test_deadlock_repair_preserves_progress",
+    "test_condition_shutdown_without_tasks",
+    "test_condition_many_tasks_with_no_missing_wakeup",
+    "test_thread_parameter_lifetime_survives_workload",
+    "test_invalid_mode_and_work_limits",
+    "test_repeated_creation_and_shutdown"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "valgrind",
+    "tsan"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "lifetime",
+      "31"
+    ],
+    "stdin": ""
+  },
+  "debug_cases": [
+    {
+      "id": "f44-race",
+      "target": "fault_f44_race"
+    },
+    {
+      "id": "f44-deadlock",
+      "target": "fault_f44_deadlock"
+    },
+    {
+      "id": "f44-condition",
+      "target": "fault_f44_condition"
+    },
+    {
+      "id": "f44-lifetime",
+      "target": "fault_f44_lifetime"
+    }
+  ]
+}

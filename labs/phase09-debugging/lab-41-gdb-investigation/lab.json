@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "41",
+  "phase": "09",
+  "title": "GDB 调试",
+  "slug": "gdb-investigation",
+  "prerequisites": [
+    "05",
+    "26"
+  ],
+  "example": "examples/lab41.c",
+  "example_expected": "example41: result=12",
+  "tests": [
+    "test_valid_index_uses_fixed_fixture",
+    "test_index_boundaries_rejected_without_data",
+    "test_recursive_base_case_and_bounded_depth",
+    "test_argument_shape_and_utf8_length",
+    "test_missing_and_extra_arguments",
+    "test_argument_limit_and_repeatability",
+    "test_null_lookup_api_preserves_output"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "valgrind"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "index",
+      "1"
+    ],
+    "stdin": ""
+  },
+  "debug_cases": [
+    {
+      "id": "f41-null",
+      "target": "fault_f41_null"
+    },
+    {
+      "id": "f41-index",
+      "target": "fault_f41_index"
+    },
+    {
+      "id": "f41-stack",
+      "target": "fault_f41_stack"
+    },
+    {
+      "id": "f41-argument",
+      "target": "fault_f41_argument"
+    }
+  ]
+}
