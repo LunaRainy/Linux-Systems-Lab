@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "05",
+  "phase": "01",
+  "title": "ELF 文件与程序加载",
+  "slug": "elf-loader",
+  "prerequisites": [
+    "04"
+  ],
+  "example": "examples/lab05.c",
+  "example_expected": "mapping sample:",
+  "tests": [
+    "test_header_fields_from_independent_decoder",
+    "test_sections_and_bss_are_not_file_bytes",
+    "test_load_permissions_and_sizes_match_program_headers",
+    "test_maps_reports_virtual_ranges_and_permissions",
+    "test_empty_and_truncated_inputs_rejected",
+    "test_table_offset_outside_file_rejected",
+    "test_bad_magic_and_unsupported_class_rejected",
+    "test_usage_and_missing_file_errors"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "schema_version": 1
+}

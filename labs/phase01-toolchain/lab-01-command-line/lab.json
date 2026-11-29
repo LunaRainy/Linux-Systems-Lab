@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "01",
+  "phase": "01",
+  "title": "开发环境与命令行",
+  "slug": "command-line",
+  "prerequisites": [],
+  "example": "examples/lab01.c",
+  "example_expected": "arguments=0",
+  "tests": [
+    "test_help_contract",
+    "test_normal_output_and_streams",
+    "test_empty_argument_is_present",
+    "test_option_order_and_ascii_upper",
+    "test_missing_and_unknown_options",
+    "test_numeric_validation_has_no_partial_output",
+    "test_duplicate_options_rejected",
+    "test_length_limit_and_environment_independence"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "schema_version": 1
+}

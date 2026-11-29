@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "02",
+  "phase": "01",
+  "title": "C 程序的编译过程",
+  "slug": "compilation",
+  "prerequisites": [
+    "01"
+  ],
+  "example": "examples/lab02.c",
+  "example_expected": "macro=4 square=16",
+  "tests": [
+    "test_cross_unit_behavior",
+    "test_signed_range_boundary",
+    "test_argument_count",
+    "test_numeric_errors",
+    "test_real_preprocessor_and_assembly_products",
+    "test_object_symbols_and_missing_definition_failure"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "schema_version": 1
+}

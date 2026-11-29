@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "04",
+  "phase": "01",
+  "title": "静态库与动态库",
+  "slug": "libraries",
+  "prerequisites": [
+    "03"
+  ],
+  "example": "examples/lab04.c",
+  "example_expected": "dynamic cos(0)=1",
+  "tests": [
+    "test_static_consumer_behavior",
+    "test_shared_consumer_behavior",
+    "test_usage_and_numeric_errors",
+    "test_archive_and_shared_symbol_exports",
+    "test_needed_entries_distinguish_linking_modes",
+    "test_missing_shared_library_is_a_loader_failure"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "schema_version": 1
+}

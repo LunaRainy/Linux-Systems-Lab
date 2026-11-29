@@ -37,7 +37,7 @@ make audit                       # 强制完整课程数量审计
 `make help` 列出入口。`PRESET=release` 选择优化构建。CMake 是唯一构建系统；实验也能独立配置：
 
 ```bash
-cmake -S labs/phase01-toolchain/lab-01-environment -B build/standalone01 -DCMAKE_BUILD_TYPE=Debug
+cmake -S labs/phase01-toolchain/lab-01-command-line -B build/standalone01 -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/standalone01
 ctest --test-dir build/standalone01 -L infrastructure --output-on-failure
 ```

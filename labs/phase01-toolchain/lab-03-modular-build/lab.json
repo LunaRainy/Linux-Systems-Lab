@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "03",
+  "phase": "01",
+  "title": "多文件工程与构建系统",
+  "slug": "modular-build",
+  "prerequisites": [
+    "02"
+  ],
+  "example": "examples/lab03.c",
+  "example_expected": "items=3 total=18",
+  "tests": [
+    "test_arithmetic_contract",
+    "test_invalid_operation",
+    "test_missing_operand",
+    "test_malformed_and_out_of_range_operand",
+    "test_four_sources_and_incremental_implementation_change",
+    "test_public_header_dependency_and_release_behavior"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "schema_version": 1
+}
