@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "37",
+  "phase": "08",
+  "title": "epoll 与非阻塞 Socket",
+  "slug": "epoll",
+  "prerequisites": [
+    "32",
+    "36"
+  ],
+  "example": "examples/lab37.c",
+  "example_expected": "epoll drained bytes=2",
+  "tests": [
+    "test_et_drains_coalesced_frames_beyond_one_read_buffer",
+    "test_lt_processes_binary_and_empty_messages",
+    "test_fragmented_header_and_body_retain_offsets",
+    "test_illegal_length_closes_only_bad_connection",
+    "test_rdhup_preserves_complete_frame_response",
+    "test_reset_connection_does_not_kill_epoll_service",
+    "test_sigterm_reclaims_registered_idle_descriptor"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "长时间服务需要外部客户端和SIGTERM；请按DEBUGGING.md手动运行Valgrind、客户端和正常退出。"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "33",
+  "phase": "07",
+  "title": "UDP与数据报通信",
+  "slug": "udp-datagrams",
+  "prerequisites": [
+    "31",
+    "32"
+  ],
+  "example": "examples/lab33.c",
+  "example_expected": "udp-boundary",
+  "tests": [
+    "test_datagram_boundaries_preserved",
+    "test_empty_application_payload_is_valid",
+    "test_first_drop_requires_same_id_retry",
+    "test_out_of_order_id_is_ignored",
+    "test_duplicate_response_delivered_once",
+    "test_timeout_budget_and_attempt_limit",
+    "test_truncated_datagram_discarded",
+    "test_invalid_retry_limit_rejected"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "成功路径需要受控服务端/客户端驱动，自动单进程探针不适用；见DEBUGGING手工联机命令。"
+}

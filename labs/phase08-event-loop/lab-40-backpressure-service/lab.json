@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "40",
+  "phase": "08",
+  "title": "高并发服务与背压",
+  "slug": "backpressure-service",
+  "prerequisites": [
+    "25",
+    "32",
+    "39"
+  ],
+  "example": "examples/lab40.c",
+  "example_expected": "EAGAIN backpressure observed",
+  "tests": [
+    "test_128_live_clients_return_10000_correct_responses",
+    "test_full_queue_rejects_without_accepting_or_losing_prior_work",
+    "test_timeout_has_one_response_and_late_result_is_discarded",
+    "test_idle_timeout_reclaims_connection",
+    "test_slow_reader_does_not_block_healthy_client_and_buffers_are_bounded",
+    "test_1000_malformed_frames_do_not_end_service",
+    "test_connection_churn_returns_descriptors_to_stable_baseline",
+    "test_sigterm_drains_short_accepted_work_before_closing",
+    "test_invalid_connection_limit_is_rejected"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "tsan"
+  ],
+  "valgrind_reason": "长时间服务需要外部客户端和SIGTERM；请按DEBUGGING.md手动运行Valgrind、客户端和正常退出。"
+}

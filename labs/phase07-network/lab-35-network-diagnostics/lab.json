@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "35",
+  "phase": "07",
+  "title": "网络故障与Wireshark分析",
+  "slug": "network-diagnostics",
+  "prerequisites": [
+    "31",
+    "32",
+    "34"
+  ],
+  "example": "examples/lab35.c",
+  "example_expected": "half-close-eof",
+  "tests": [
+    "test_refused_connection_reports_actual_errno",
+    "test_half_close_keeps_response_direction",
+    "test_reset_is_distinguished_from_orderly_eof",
+    "test_backpressure_is_bounded",
+    "test_invalid_mode_rejected",
+    "test_missing_probe_mode_rejected",
+    "test_repeated_diagnostics_do_not_leave_children"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "probe",
+      "half-close"
+    ],
+    "stdin": ""
+  }
+}

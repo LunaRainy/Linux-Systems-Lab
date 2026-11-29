@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "39",
+  "phase": "08",
+  "title": "Reactor 模型与连接所有权",
+  "slug": "reactor",
+  "prerequisites": [
+    "25",
+    "37",
+    "38"
+  ],
+  "example": "examples/lab39.c",
+  "example_expected": "reactor callback consumed=1",
+  "tests": [
+    "test_loop_callback_echo_keeps_request_identity",
+    "test_worker_posts_result_through_loop",
+    "test_timer_does_not_block_immediate_callback",
+    "test_disconnected_worker_results_do_not_reach_reused_connections",
+    "test_barrier_follows_every_prior_worker_result",
+    "test_unknown_handler_returns_error_without_releasing_live_connection",
+    "test_shutdown_wakes_waiting_workers_and_closes_loop_connections"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "tsan"
+  ],
+  "valgrind_reason": "长时间服务需要外部客户端和SIGTERM；请按DEBUGGING.md手动运行Valgrind、客户端和正常退出。"
+}

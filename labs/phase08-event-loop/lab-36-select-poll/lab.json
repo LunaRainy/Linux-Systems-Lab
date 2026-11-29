@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "36",
+  "phase": "08",
+  "title": "select 与 poll",
+  "slug": "select-poll",
+  "prerequisites": [
+    "31",
+    "34"
+  ],
+  "example": "examples/lab36.c",
+  "example_expected": "poll readable byte=x",
+  "tests": [
+    "test_select_serves_32_simultaneously_connected_clients",
+    "test_poll_idle_clients_do_not_block_last_ready_client",
+    "test_half_close_drains_echo_before_eof",
+    "test_same_connection_handles_multiple_byte_sequences",
+    "test_reset_is_isolated_to_one_client",
+    "test_unknown_backend_fails_before_serving",
+    "test_sigterm_closes_idle_clients_and_event_loop"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "长时间服务需要外部客户端和SIGTERM；请按DEBUGGING.md手动运行Valgrind、客户端和正常退出。"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "32",
+  "phase": "07",
+  "title": "TCP消息边界与协议设计",
+  "slug": "length-framing",
+  "prerequisites": [
+    "31"
+  ],
+  "example": "examples/lab32.c",
+  "example_expected": "header=00000003",
+  "tests": [
+    "test_empty_stream_has_no_frame",
+    "test_zero_length_payload_is_valid",
+    "test_maximum_binary_payload",
+    "test_every_header_and_payload_byte_fragmented",
+    "test_coalesced_multiple_frames",
+    "test_oversized_length_rejected_before_body",
+    "test_eof_mid_payload_is_protocol_error",
+    "test_eof_mid_header_is_protocol_error",
+    "test_tcp_split_and_combined_frames"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "filter",
+      "--chunk",
+      "1"
+    ],
+    "stdin": "\u0000\u0000\u0000\u0000"
+  }
+}

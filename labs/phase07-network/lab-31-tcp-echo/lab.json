@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "31",
+  "phase": "07",
+  "title": "TCP Echo Server",
+  "slug": "tcp-echo",
+  "prerequisites": [
+    "07",
+    "12",
+    "19"
+  ],
+  "example": "examples/lab31.c",
+  "example_expected": "loopback-bound",
+  "tests": [
+    "test_binary_echo_with_partial_io",
+    "test_empty_connection_half_close",
+    "test_repeated_connections_do_not_close_listener",
+    "test_client_handles_fragmented_peer_writes",
+    "test_client_connection_refused_is_error",
+    "test_invalid_connection_limit_rejected",
+    "test_midstream_reset_does_not_kill_server"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "成功路径需要受控服务端/客户端驱动，自动单进程探针不适用；见DEBUGGING手工联机命令。"
+}

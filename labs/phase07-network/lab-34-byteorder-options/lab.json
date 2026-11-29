@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "34",
+  "phase": "07",
+  "title": "网络字节序与Socket选项",
+  "slug": "byteorder-options",
+  "prerequisites": [
+    "31",
+    "32"
+  ],
+  "example": "examples/lab34.c",
+  "example_expected": "network-bytes=12 34 56 78",
+  "tests": [
+    "test_known_byte_order_vector",
+    "test_zero_encoding",
+    "test_unsigned_maximum_encoding",
+    "test_enabled_options_read_back",
+    "test_disabled_options_read_back",
+    "test_overflow_input_not_silently_truncated",
+    "test_invalid_boolean_and_buffer_rejected"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug",
+    "bench"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "encode",
+      "--u32",
+      "305419896",
+      "--u16",
+      "43981"
+    ],
+    "stdin": ""
+  }
+}

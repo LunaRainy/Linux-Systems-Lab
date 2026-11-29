@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "38",
+  "phase": "08",
+  "title": "eventfd、timerfd 与 signalfd",
+  "slug": "linux-event-fds",
+  "prerequisites": [
+    "19",
+    "21",
+    "37"
+  ],
+  "example": "examples/lab38.c",
+  "example_expected": "timer event observed",
+  "tests": [
+    "test_all_worker_threads_inherit_exit_signal_mask",
+    "test_worker_eventfd_notifications_complete_all_jobs",
+    "test_timer_and_socket_events_progress_in_same_loop",
+    "test_signalfd_shutdown_joins_worker_and_closes_socket",
+    "test_invalid_work_count_is_rejected_without_losing_connection",
+    "test_invalid_timer_period_does_not_start_service"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "tsan"
+  ],
+  "valgrind_reason": "长时间服务需要外部客户端和SIGTERM；请按DEBUGGING.md手动运行Valgrind、客户端和正常退出。"
+}
