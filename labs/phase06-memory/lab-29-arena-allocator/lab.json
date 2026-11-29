@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "29",
+  "phase": "06",
+  "title": "简易内存分配器",
+  "slug": "arena-allocator",
+  "prerequisites": [
+    "27",
+    "28"
+  ],
+  "example": "examples/lab29.c",
+  "example_expected": "example29:",
+  "tests": [
+    "test_payload_survives_neighbor_split_and_merge",
+    "test_alignment_and_nonoverlap_independent_intervals",
+    "test_first_fit_reuses_freed_block",
+    "test_coalescing_recovers_full_arena",
+    "test_capacity_failure_does_not_destroy_existing_allocation",
+    "test_invalid_id_size_and_duplicate_free",
+    "test_seeded_100000_operations_check_every_interval"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "65536"
+    ],
+    "stdin": "alloc 1 64\nwrite 1 7\nchecksum 1\nfree 1\nstats\n"
+  }
+}

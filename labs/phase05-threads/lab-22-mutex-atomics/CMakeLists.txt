@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(lab22 LANGUAGES C)
+endif()
+include(${CMAKE_CURRENT_LIST_DIR}/../../../cmake/Lab.cmake)
+lsl_add_lab(22)

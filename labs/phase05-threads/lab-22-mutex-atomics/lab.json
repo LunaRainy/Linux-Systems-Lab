@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "22",
+  "phase": "05",
+  "title": "竞态条件与互斥锁",
+  "slug": "mutex-atomics",
+  "prerequisites": [
+    "21"
+  ],
+  "example": "examples/lab22.c",
+  "example_expected": "example22: exchanged=1 value=9",
+  "tests": [
+    "test_mutex_prevents_lost_updates_under_required_load",
+    "test_atomic_rmw_preserves_required_total",
+    "test_zero_iterations_still_joins_all_workers",
+    "test_invalid_values_and_total_work_limit",
+    "test_unsafe_version_is_not_a_normal_service_mode",
+    "test_repeated_initialization_does_not_retain_old_counter",
+    "test_invalid_api_preserves_output"
+  ],
+  "capabilities": [
+    "asan",
+    "tsan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "mutex",
+      "8",
+      "1000"
+    ],
+    "stdin": ""
+  }
+}

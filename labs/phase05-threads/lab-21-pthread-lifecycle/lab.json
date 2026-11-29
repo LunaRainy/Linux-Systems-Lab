@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "21",
+  "phase": "05",
+  "title": "POSIX 线程基础",
+  "slug": "pthread-lifecycle",
+  "prerequisites": [
+    "18"
+  ],
+  "example": "examples/lab21.c",
+  "example_expected": "example21: joined value=7",
+  "tests": [
+    "test_joined_tasks_are_partitioned_exactly_once",
+    "test_detached_tasks_complete_before_shared_storage_expires",
+    "test_empty_workload_still_reclaims_workers",
+    "test_more_workers_than_tasks",
+    "test_invalid_thread_task_and_mode_inputs",
+    "test_repeated_independent_invocations_finish_cleanly",
+    "test_null_api_arguments_are_rejected"
+  ],
+  "capabilities": [
+    "asan",
+    "tsan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "join",
+      "4",
+      "1000"
+    ],
+    "stdin": ""
+  }
+}

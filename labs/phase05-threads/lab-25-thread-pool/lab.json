@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "25",
+  "phase": "05",
+  "title": "实现通用线程池",
+  "slug": "thread-pool",
+  "prerequisites": [
+    "23",
+    "24"
+  ],
+  "example": "examples/lab25.c",
+  "example_expected": "example25: owned task=42",
+  "tests": [
+    "test_required_one_hundred_thousand_unique_jobs",
+    "test_single_worker_capacity_one_has_bounded_backpressure",
+    "test_maximum_workers_empty_shutdown",
+    "test_invalid_limits_are_not_resource_allocations",
+    "test_repeated_pool_creation_has_no_old_job_state",
+    "test_queue_full_rejection_and_drain_ownership",
+    "test_discard_only_skips_queued_jobs_and_cleans_once"
+  ],
+  "capabilities": [
+    "asan",
+    "tsan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "run",
+      "4",
+      "8",
+      "100"
+    ],
+    "stdin": ""
+  }
+}

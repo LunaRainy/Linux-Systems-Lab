@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "26",
+  "phase": "06",
+  "title": "进程地址空间",
+  "slug": "address-space",
+  "prerequisites": [
+    "05"
+  ],
+  "example": "examples/lab26.c",
+  "example_expected": "example26:",
+  "tests": [
+    "test_objects_live_in_reported_writable_regions",
+    "test_zero_initialized_and_initialized_values",
+    "test_map_ranges_and_permissions",
+    "test_executable_and_shared_library_mappings",
+    "test_anonymous_mapping_size_and_page_relationship",
+    "test_invalid_sizes_and_arguments"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "describe"
+    ],
+    "stdin": ""
+  }
+}

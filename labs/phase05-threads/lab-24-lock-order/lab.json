@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "24",
+  "phase": "05",
+  "title": "死锁、活锁与并发故障",
+  "slug": "lock-order",
+  "prerequisites": [
+    "23"
+  ],
+  "example": "examples/lab24.c",
+  "example_expected": "example24: trylock=busy",
+  "tests": [
+    "test_bidirectional_stress_completes_with_conserved_total",
+    "test_empty_transfer_run_still_reclaims_threads",
+    "test_invalid_rounds_and_syntax",
+    "test_repeated_runs_have_no_persistent_balance_state",
+    "test_same_account_rejected_without_recursive_locking",
+    "test_insufficient_funds_and_overflow_preserve_balances"
+  ],
+  "capabilities": [
+    "asan",
+    "tsan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--rounds",
+      "100"
+    ],
+    "stdin": ""
+  }
+}

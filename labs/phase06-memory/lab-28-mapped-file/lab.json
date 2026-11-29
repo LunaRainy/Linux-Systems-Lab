@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "28",
+  "phase": "06",
+  "title": "mmap 与内存映射文件",
+  "slug": "mapped-file",
+  "prerequisites": [
+    "06",
+    "26"
+  ],
+  "example": "examples/lab28.c",
+  "example_expected": "example28:",
+  "tests": [
+    "test_unaligned_cross_page_binary_read",
+    "test_segmented_read_and_source_preservation",
+    "test_zero_length_empty_file",
+    "test_outside_file_and_missing_input",
+    "test_arithmetic_and_alignment_validation",
+    "test_private_patch_does_not_change_file",
+    "test_shared_patch_is_observable_through_separate_read"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "read",
+      "{tmp}/input",
+      "0",
+      "11",
+      "4096"
+    ],
+    "stdin": ""
+  }
+}

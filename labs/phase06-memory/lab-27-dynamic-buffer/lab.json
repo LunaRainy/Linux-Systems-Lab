@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "27",
+  "phase": "06",
+  "title": "动态内存与资源管理",
+  "slug": "dynamic-buffer",
+  "prerequisites": [
+    "26"
+  ],
+  "example": "examples/lab27.c",
+  "example_expected": "example27:",
+  "tests": [
+    "test_empty_container_and_empty_input",
+    "test_growth_preserves_old_elements",
+    "test_resize_zero_initializes_new_slots",
+    "test_get_and_pop_follow_size",
+    "test_bounds_and_numeric_overflow",
+    "test_realloc_failure_preserves_previous_ownership",
+    "test_repeated_create_and_destroy_under_instrumentation"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [],
+    "stdin": "append 7\nresize 32\nget 0\nresize 0\ndump\n"
+  }
+}

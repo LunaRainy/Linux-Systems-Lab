@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "23",
+  "phase": "05",
+  "title": "条件变量与生产者—消费者模型",
+  "slug": "bounded-queue",
+  "prerequisites": [
+    "22"
+  ],
+  "example": "examples/lab23.c",
+  "example_expected": "example23: predicate observed",
+  "tests": [
+    "test_required_unique_task_load",
+    "test_capacity_one_with_multiple_waiters",
+    "test_empty_queue_closure_wakes_consumers",
+    "test_early_close_drains_accepted_tasks",
+    "test_close_before_first_submission",
+    "test_invalid_limits_and_options",
+    "test_closed_queue_api_preserves_out_and_rejects_push"
+  ],
+  "capabilities": [
+    "asan",
+    "tsan",
+    "valgrind",
+    "debug"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "2",
+      "2",
+      "2",
+      "100"
+    ],
+    "stdin": ""
+  }
+}

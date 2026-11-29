@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "30",
+  "phase": "06",
+  "title": "内存性能与缓存局部性",
+  "slug": "cache-locality",
+  "prerequisites": [
+    "22",
+    "26"
+  ],
+  "example": "examples/lab30.c",
+  "example_expected": "example30:",
+  "tests": [
+    "test_access_orders_have_identical_independent_checksum",
+    "test_four_working_sets_preserve_semantics",
+    "test_repeated_access_scales_work_not_content",
+    "test_layouts_and_joined_threads_count_exactly",
+    "test_time_fields_nonnegative_without_speed_claim",
+    "test_invalid_limits_modes_and_arity"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug",
+    "bench",
+    "tsan"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "access",
+      "sequential",
+      "1024",
+      "2"
+    ],
+    "stdin": ""
+  }
+}
