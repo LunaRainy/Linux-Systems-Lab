@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "50",
+  "phase": "10",
+  "title": "集成验收与性能报告",
+  "slug": "integration-performance",
+  "prerequisites": [
+    "45",
+    "49"
+  ],
+  "example": "examples/lab50.c",
+  "example_expected": "monotonic delta nonnegative",
+  "tests": [
+    "test_known_synthetic_sample_verifies_math_without_claiming_a_benchmark",
+    "test_zero_successes_has_null_percentiles_not_fabricated_zero_latency",
+    "test_nonfinite_or_negative_latency_is_a_controlled_input_error",
+    "test_sample_count_must_equal_total_minus_failures",
+    "test_zero_duration_does_not_divide_by_zero",
+    "test_explicit_target_check_fails_while_preserving_actual_metrics",
+    "test_reference_targets_can_pass_for_valid_synthetic_statistics"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "需要按TASK.md创建合法配置/帧/样本或客户端；DEBUGGING.md提供完整手动检测流程，未运行无效参数探针冒充验收。"
+}

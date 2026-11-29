@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "46",
+  "phase": "10",
+  "title": "Taskd 工程基础架构",
+  "slug": "project-foundation",
+  "prerequisites": [
+    "03",
+    "10",
+    "27"
+  ],
+  "example": "examples/lab46.c",
+  "example_expected": "validated workers=4",
+  "tests": [
+    "test_valid_configuration_is_published_and_logged_once",
+    "test_cli_override_wins_after_file_parsing",
+    "test_invalid_configuration_has_no_log_side_effect",
+    "test_log_open_error_is_reported_instead_of_publishing_success",
+    "test_append_preserves_existing_log_records",
+    "test_help_has_no_configuration_or_logging_requirement",
+    "test_unknown_argument_fails_without_creating_files"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "需要按TASK.md创建合法配置/帧/样本或客户端；DEBUGGING.md提供完整手动检测流程，未运行无效参数探针冒充验收。"
+}

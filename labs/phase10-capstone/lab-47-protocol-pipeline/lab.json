@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "47",
+  "phase": "10",
+  "title": "Taskd 协议与流解析",
+  "slug": "protocol-pipeline",
+  "prerequisites": [
+    "32",
+    "37",
+    "46"
+  ],
+  "example": "examples/lab47.c",
+  "example_expected": "frame body bytes=5",
+  "tests": [
+    "test_fragmented_binary_body_preserves_opcode_and_payload",
+    "test_coalesced_frames_emit_independent_ordered_records",
+    "test_maximum_body_includes_opcode_in_length",
+    "test_empty_file_is_valid_zero_frames",
+    "test_opcode_only_control_frames_have_zero_payload",
+    "test_invalid_lengths_are_rejected_before_body_allocation",
+    "test_partial_header_at_eof_reports_truncated",
+    "test_partial_body_at_eof_is_not_emitted_as_complete",
+    "test_unknown_opcode_is_distinct_from_bad_length",
+    "test_ping_payload_violates_command_argument_contract"
+  ],
+  "capabilities": [
+    "asan",
+    "debug"
+  ],
+  "valgrind_reason": "需要按TASK.md创建合法配置/帧/样本或客户端；DEBUGGING.md提供完整手动检测流程，未运行无效参数探针冒充验收。"
+}

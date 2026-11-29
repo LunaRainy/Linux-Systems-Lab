@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "49",
+  "phase": "10",
+  "title": "Taskd 生命周期与统计",
+  "slug": "service-reliability",
+  "prerequisites": [
+    "19",
+    "39",
+    "48"
+  ],
+  "example": "examples/lab49.c",
+  "example_expected": "released fd reports EBADF",
+  "tests": [
+    "test_stats_have_independent_task_and_network_byte_accounting",
+    "test_malformed_connection_does_not_abort_service",
+    "test_pipelined_requests_preserve_receive_order",
+    "test_repeated_connections_restore_descriptor_baseline",
+    "test_idle_connection_is_reclaimed_within_declared_timeout",
+    "test_sigterm_closes_idle_connection_and_returns_normal_exit",
+    "test_invalid_grace_is_rejected_before_listening"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "tsan"
+  ],
+  "valgrind_reason": "需要按TASK.md创建合法配置/帧/样本或客户端；DEBUGGING.md提供完整手动检测流程，未运行无效参数探针冒充验收。"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "48",
+  "phase": "10",
+  "title": "Taskd 调度与线程池",
+  "slug": "task-scheduler",
+  "prerequisites": [
+    "23",
+    "25",
+    "46"
+  ],
+  "example": "examples/lab48.c",
+  "example_expected": "deadline expired cooperatively",
+  "tests": [
+    "test_100000_tasks_have_unique_complete_results_and_wide_multiplication",
+    "test_gate_controlled_full_queue_rejects_exact_unaccepted_ids",
+    "test_cooperative_timeout_has_one_terminal_state_per_task",
+    "test_empty_shutdown_wakes_and_joins_every_waiting_worker",
+    "test_invalid_worker_count_is_not_a_silent_noop",
+    "test_partial_thread_creation_failure_rolls_back_without_hanging"
+  ],
+  "capabilities": [
+    "asan",
+    "debug",
+    "tsan",
+    "valgrind"
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--workers",
+      "2",
+      "--capacity",
+      "2",
+      "--jobs",
+      "20",
+      "--mode",
+      "drain",
+      "--delay-ms",
+      "0",
+      "--timeout-ms",
+      "1000"
+    ],
+    "stdin": ""
+  }
+}
