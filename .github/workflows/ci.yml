@@ -86,7 +86,7 @@ jobs:
       - name: Check thread infrastructure with TSan
         # A runtime initialization failure is a failure with its real diagnostic.
         # Do not change the host's ASLR/sysctl settings or suppress this result.
-        run: ctest --test-dir build/tsan --output-on-failure --no-tests=error -R '^infra\.threads$'
+        run: ctest --test-dir build/tsan --output-on-failure --no-tests=error -R '^infra\.(threads|example(21|22|23|24|25|38|44))$'
 
   coverage:
     runs-on: ubuntu-22.04
