@@ -12,3 +12,8 @@ core
 /progress/reports/
 /benchmarks/results/
 /coverage/
+.coverage*
+!.coveragerc
+htmlcov/
+coverage-python.json
+*.gcov.json.gz

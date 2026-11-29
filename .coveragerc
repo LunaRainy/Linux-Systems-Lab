@@ -1,0 +1,17 @@
+[run]
+branch = True
+include =
+    */tools/*.py
+    */tests/support.py
+    */tests/session.py
+    */tests/bench.py
+    */tests/large.py
+    */benchmarks/*.py
+    */capstone/client/*.py
+omit =
+    */.local/*
+    */build/*
+
+[report]
+show_missing = True
+precision = 2

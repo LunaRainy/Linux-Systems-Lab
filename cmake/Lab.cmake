@@ -1,4 +1,9 @@
 include_guard(GLOBAL)
+# CTest/enable_testing must execute in directory scope. Inside a function the
+# directory test-file generation flag is lost, producing misleading empty runs.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  include(CTest)
+endif()
 function(lsl_add_lab id)
   get_filename_component(lsl_root "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
   if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
@@ -10,7 +15,6 @@ function(lsl_add_lab id)
     set(CMAKE_C_EXTENSIONS OFF)
     add_compile_options(-Wall -Wextra -Wpedantic -Wshadow -Wformat=2 $<$<CONFIG:Debug>:-g3> $<$<CONFIG:Debug>:-O0>)
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-    include(CTest)
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
     find_package(Threads REQUIRED)
   endif()

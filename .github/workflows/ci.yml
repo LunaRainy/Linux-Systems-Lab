@@ -33,14 +33,14 @@ jobs:
           python3 -m compileall -q tools tests labs
           python3 tools/lab.py audit
       - name: Configure C17 Debug
-        run: cmake --preset debug -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+        run: cmake --preset debug -DLSL_WERROR=ON
       - name: Build examples, infrastructure and learner skeletons
         run: cmake --build --preset debug --parallel 2
       - name: Run repository tests and runnable examples
         run: ctest --test-dir build/debug --output-on-failure --no-tests=error -L infrastructure
       - name: Validate Release configuration and build
         run: |
-          cmake --preset release -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+          cmake --preset release -DLSL_WERROR=ON
           cmake --build --preset release --parallel 2
       - name: Run Python infrastructure tests
         run: python3 -m unittest discover -s tests/infrastructure -v
@@ -84,3 +84,41 @@ jobs:
         # A runtime initialization failure is a failure with its real diagnostic.
         # Do not change the host's ASLR/sysctl settings or suppress this result.
         run: ctest --test-dir build/tsan --output-on-failure --no-tests=error -R '^infra\.threads$'
+
+  coverage:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install coverage==7.6.12
+      - name: Python auxiliary code coverage
+        run: |
+          coverage run --branch -m unittest discover -s tests/infrastructure
+          coverage report --fail-under=90
+          coverage json -o coverage-python.json
+          python3 - <<'PY'
+          import json
+          t = json.load(open('coverage-python.json'))['totals']
+          line = t['covered_lines'] / t['num_statements']
+          branch = t['covered_branches'] / t['num_branches']
+          print('line coverage:', line, 'branch coverage:', branch)
+          assert line >= 0.90 and branch >= 0.80
+          PY
+      - name: C fault infrastructure coverage
+        run: |
+          cmake --preset coverage
+          cmake --build build/coverage --target test_fault --parallel 2
+          ./build/coverage/bin/test_fault
+          gcov -b -c --json-format -o build/coverage/CMakeFiles/lsl_fault.dir/common/fault.c.o common/fault.c
+          python3 - <<'PY'
+          import gzip, json, pathlib
+          files = [f for p in pathlib.Path('.').glob('*.gcov.json.gz')
+                   for f in json.load(gzip.open(p))['files']]
+          f = next(f for f in files if f['file'].endswith('/common/fault.c'))
+          lines = f['lines']
+          branches = [b for line in lines for b in line.get('branches', [])]
+          line = sum(x['count'] > 0 for x in lines) / len(lines)
+          branch = sum(x['count'] > 0 for x in branches) / len(branches)
+          print('C line coverage:', line, 'C branch coverage:', branch)
+          assert line >= 0.90 and branch >= 0.80
+          PY

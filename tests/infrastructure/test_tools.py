@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import os
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -224,6 +225,16 @@ class CommandTests(unittest.TestCase):
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_normal_and_sanitized_resource_policies(self):
+        with patch.object(support.os, 'setsid'), patch.object(support.resource, 'setrlimit') as set_limit:
+            support.limits()
+            limits = dict(call.args for call in set_limit.call_args_list)
+            self.assertLessEqual(limits[support.resource.RLIMIT_AS][0], 512*1024*1024)
+            self.assertLessEqual(limits[support.resource.RLIMIT_CPU][1], 16)
+            set_limit.reset_mock()
+            support.limits(sanitized=True)
+            self.assertNotIn(support.resource.RLIMIT_AS, dict(call.args for call in set_limit.call_args_list))
+
     def test_cmake_command(self):
         with patch.object(lab, "run") as run:
             lab.build("debug")
@@ -246,6 +257,15 @@ class ExecutionTests(unittest.TestCase):
                 self.assertEqual(check_example.main(), 0)
             with patch.object(sys, "argv", ["check", "--metadata", str(metadata), "--binary", "/bin/false"]), patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 1, "", "error")):
                 self.assertEqual(check_example.main(), 1)
+
+    def test_example_cli_entry_returns_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            metadata = Path(directory)/'lab.json'
+            metadata.write_text(json.dumps(dict(id='01', example_expected='entry')))
+            with patch.object(sys, 'argv', ['check', '--metadata', str(metadata), '--binary', '/fake/peer']), patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, 'entry', '')):
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(ROOT/'tools/check_example.py'), run_name='__main__')
+                self.assertEqual(result.exception.code, 0)
 
     @unittest.skipUnless(sys.platform == "linux", "Linux resource/process group integration")
     def test_bounded_success_and_timeout(self):
