@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "15",
+  "phase": "03",
+  "title": "进程监督器",
+  "slug": "process-supervisor",
+  "prerequisites": [
+    "13"
+  ],
+  "example": "examples/lab15.c",
+  "example_expected": "observed_then_reaped",
+  "tests": [
+    "test_successful_job_starts_exits_and_finishes",
+    "test_failed_job_has_finite_restarts_and_minimum_interval",
+    "test_timeout_stops_only_owned_task",
+    "test_explicit_stop_and_status",
+    "test_two_jobs_are_managed_independently",
+    "test_invalid_resource_configuration_rejected",
+    "test_quit_reaps_active_children",
+    "test_unknown_task_status_reports_error_without_crash"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

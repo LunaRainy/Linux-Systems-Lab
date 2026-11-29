@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "12",
+  "phase": "03",
+  "title": "exec 与程序替换",
+  "slug": "exec-runner",
+  "prerequisites": [
+    "11"
+  ],
+  "example": "examples/lab12.c",
+  "example_expected": "image-replaced",
+  "tests": [
+    "test_stdout_and_success_exit",
+    "test_argument_with_spaces_preserved",
+    "test_environment_inherited",
+    "test_child_nonzero_exit_is_preserved",
+    "test_missing_command_returns_127_with_diagnostic",
+    "test_nonexecutable_file_returns_126",
+    "test_cloexec_closes_only_selected_inherited_fd",
+    "test_missing_command_is_usage_error",
+    "test_signaled_command_status_mapping"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

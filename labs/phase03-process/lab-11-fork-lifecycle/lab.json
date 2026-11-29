@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "11",
+  "phase": "03",
+  "title": "进程创建与 fork",
+  "slug": "fork-lifecycle",
+  "prerequisites": [
+    "03",
+    "06"
+  ],
+  "example": "examples/lab11.c",
+  "example_expected": "child-ready",
+  "tests": [
+    "test_child_identity_and_parent_relation",
+    "test_private_memory_copy_values",
+    "test_synchronized_shared_output_offset",
+    "test_all_children_reaped_at_maximum_bound",
+    "test_invalid_count_rejected_without_file",
+    "test_missing_parent_directory_reports_io_error",
+    "test_existing_destination_not_overwritten",
+    "test_partial_fork_failure_removes_incomplete_file"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

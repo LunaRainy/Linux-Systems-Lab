@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "17",
+  "phase": "04",
+  "title": "POSIX 共享内存",
+  "slug": "shared-memory",
+  "prerequisites": [
+    "12",
+    "16"
+  ],
+  "example": "examples/lab17.c",
+  "example_expected": "shared byte=42",
+  "tests": [
+    "test_exec_peer_observes_binary_shared_payload",
+    "test_empty_payload_has_valid_completion_handshake",
+    "test_maximum_payload_is_not_truncated",
+    "test_oversize_rejected_without_leaking_object",
+    "test_preexisting_named_object_survives_failure",
+    "test_invalid_posix_name_is_rejected",
+    "test_missing_input_does_not_leave_shared_memory",
+    "test_owned_name_can_be_reused_after_full_cleanup"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

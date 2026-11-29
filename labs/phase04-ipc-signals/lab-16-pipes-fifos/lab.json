@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "16",
+  "phase": "04",
+  "title": "匿名管道与命名管道",
+  "slug": "pipes-fifos",
+  "prerequisites": [
+    "06",
+    "11",
+    "13"
+  ],
+  "example": "examples/lab16.c",
+  "example_expected": "pipe EOF observed",
+  "tests": [
+    "test_pipe_preserves_binary_bytes",
+    "test_all_writers_close_for_empty_stream_eof",
+    "test_transfer_larger_than_pipe_capacity_makes_progress",
+    "test_fifo_transfer_removes_owned_namespace_entry",
+    "test_existing_destination_is_preserved",
+    "test_existing_fifo_path_is_never_deleted",
+    "test_no_readers_reports_epipe_without_signal_crash",
+    "test_input_open_failure_leaves_no_fifo"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

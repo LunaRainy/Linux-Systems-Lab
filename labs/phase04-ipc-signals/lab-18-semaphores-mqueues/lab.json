@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "18",
+  "phase": "04",
+  "title": "信号量与 POSIX 消息队列",
+  "slug": "semaphores-mqueues",
+  "prerequisites": [
+    "17"
+  ],
+  "example": "examples/lab18.c",
+  "example_expected": "semaphore token consumed",
+  "tests": [
+    "test_semaphore_queue_delivers_10000_unique_ordered_messages",
+    "test_posix_mqueue_delivers_10000_and_unlinks",
+    "test_zero_work_closes_empty_queue_without_waiting_forever",
+    "test_zero_capacity_is_rejected",
+    "test_negative_count_is_rejected_without_unsigned_wrap",
+    "test_preexisting_mqueue_is_preserved_after_create_failure"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "14",
+  "phase": "03",
+  "title": "实现 Mini Shell",
+  "slug": "mini-shell",
+  "prerequisites": [
+    "12",
+    "13"
+  ],
+  "example": "examples/lab14.c",
+  "example_expected": "duplicate-descriptor",
+  "tests": [
+    "test_empty_input_exits_successfully",
+    "test_cd_updates_shell_working_directory",
+    "test_external_arguments_and_exit_builtin",
+    "test_three_stage_pipeline",
+    "test_file_redirection_input_and_output",
+    "test_missing_command_reports_error_and_continues",
+    "test_redirection_failure_is_error",
+    "test_pipeline_child_exec_failure_is_diagnosed",
+    "test_background_wait_reaps_before_next_command",
+    "test_sigint_foreground_handshake_keeps_shell_alive"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

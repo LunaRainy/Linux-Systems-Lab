@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "19",
+  "phase": "04",
+  "title": "Linux 信号与优雅退出",
+  "slug": "signals",
+  "prerequisites": [
+    "13",
+    "16"
+  ],
+  "example": "examples/lab19.c",
+  "example_expected": "signal observed",
+  "tests": [
+    "test_sigterm_runs_graceful_main_flow",
+    "test_sigint_runs_graceful_main_flow",
+    "test_usr1_notifies_without_terminating_service",
+    "test_sigchld_is_reaped_before_service_continues",
+    "test_sigpipe_policy_exposes_epipe",
+    "test_unknown_option_reports_controlled_error"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "13",
+  "phase": "03",
+  "title": "进程退出与回收",
+  "slug": "wait-status",
+  "prerequisites": [
+    "11",
+    "12"
+  ],
+  "example": "examples/lab13.c",
+  "example_expected": "child_exit=7",
+  "tests": [
+    "test_normal_zero_exit_decoded",
+    "test_maximum_exit_value_decoded",
+    "test_signal_not_reported_as_normal_exit",
+    "test_mixed_status_order_preserved",
+    "test_hundred_children_reaped",
+    "test_out_of_range_exit_rejected",
+    "test_empty_task_list_rejected",
+    "test_total_process_budget_enforced"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

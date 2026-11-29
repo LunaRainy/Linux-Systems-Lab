@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "20",
+  "phase": "04",
+  "title": "Unix Domain Socket 本地服务",
+  "slug": "unix-sockets",
+  "prerequisites": [
+    "16",
+    "19"
+  ],
+  "example": "examples/lab20.c",
+  "example_expected": "unix stream bytes=3",
+  "tests": [
+    "test_fragmented_binary_request_preserves_stream_state",
+    "test_two_coalesced_frames_return_two_ordered_responses",
+    "test_empty_frame_is_a_message_not_connection_eof",
+    "test_truncated_client_does_not_terminate_listener",
+    "test_eight_clients_can_remain_connected_and_exchange",
+    "test_invalid_length_isolated_to_offending_connection",
+    "test_existing_regular_file_is_preserved_on_bind_failure",
+    "test_sigterm_reclaims_idle_connection_and_owned_path"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}
