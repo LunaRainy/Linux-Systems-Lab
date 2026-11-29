@@ -172,7 +172,8 @@ class CommandTests(unittest.TestCase):
         self.build.assert_called_with('debug','fault_one')
         self.assertEqual(lab.main(['debug','--lab','01','--case','fault-two']),0)
         self.build.assert_called_with('debug','fault_two')
-        self.assertEqual(self.run.call_args.args[0][-1].parent.name,'debugging')
+        self.assertEqual(self.run.call_args.args[0][-1],'fault-two')
+        self.assertEqual(self.run.call_args.args[0][-2].name,'reproduce.py')
 
     def test_debug_unknown_case_rejected(self):
         self.meta['debug_cases']=[dict(id='fault-one',target='fault_one')]

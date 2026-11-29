@@ -16,7 +16,7 @@ class AcceptanceContractTests(unittest.TestCase):
         self.lab=Path(self.temp.name); (self.lab/'src').mkdir()
         (self.lab/'src/main.c').write_text('/* TODO(LAB-01) */ NOT_IMPLEMENTED')
         (self.lab/'lab.json').write_text(json.dumps(dict(id='01',tests=['test_'+str(i) for i in range(6)])))
-        self.result=dict(passed=False,returncode=1,timed_out=False,test_count=6,output='FAILED: NOT_IMPLEMENTED')
+        self.result=dict(passed=False,returncode=1,timed_out=False,test_count=6,output='FAIL: test_core\nAssertionError: 77 != 0')
         self.stack=contextlib.ExitStack(); self.addCleanup(self.stack.close)
         self.stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
         self.stack.enter_context(contextlib.redirect_stderr(io.StringIO()))
@@ -38,6 +38,10 @@ class AcceptanceContractTests(unittest.TestCase):
     def test_no_explicit_todo_diagnostic_rejected(self):
         self.result['output']='segmentation fault'
         with self.assertRaises(ValueError): contract.check(self.lab,Path('/fake'))
+
+    def test_assertion_need_not_repeat_captured_stderr(self):
+        self.result['output']="FAIL: test_core\nAssertionError: 77 != 0; payload b'ERROR:'"
+        contract.check(self.lab,Path('/fake'))
 
     def test_incomplete_and_timed_out_suites_rejected(self):
         self.result['test_count']=0

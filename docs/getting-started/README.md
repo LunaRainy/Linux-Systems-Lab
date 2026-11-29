@@ -22,7 +22,7 @@ cmake --build --preset debug --target example01
 make infrastructure
 ```
 
-`doctor` 的缺失工具提示用于修复环境，不能视为已运行相关检查。`example01` 是完整的小示例。学生程序在 `labs/phase01-toolchain/lab-01-*/src/`；`make run LAB=01` 执行学生程序并传递退出码。未实现的学生程序会向标准错误输出明确说明并返回 77，因此该命令初始会失败，学生验收也必须报告失败或未完成。
+`doctor` 的缺失工具提示用于修复环境，不能视为已运行相关检查。`example01` 是完整的小示例。学生程序在 `labs/phase01-toolchain/lab-01-*/src/`；`make run LAB=01` 执行学生程序并报告其退出状态。未实现的学生程序会向标准错误输出明确说明并返回 77，因此该命令初始会失败，学生验收也必须报告失败或未完成。Python 操作入口及 Make 的错误退出码可能不同于学生程序本身，诊断中保留原始状态。
 
 ```bash
 make test LAB=01

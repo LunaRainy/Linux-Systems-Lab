@@ -30,8 +30,9 @@ jobs:
         run: make doctor
       - name: Check Python syntax and metadata
         run: |
-          python3 -m compileall -q tools tests labs
+          python3 -m compileall -q tools tests labs scripts debugging capstone benchmarks
           python3 tools/lab.py audit
+          python3 scripts/audit_delivery.py --check
       - name: Configure C17 Debug
         run: cmake --preset debug -DLSL_WERROR=ON
       - name: Build examples, infrastructure and learner skeletons
@@ -96,6 +97,7 @@ jobs:
       - name: Python auxiliary code coverage
         run: |
           coverage run --branch -m unittest discover -s tests/infrastructure
+          coverage run --branch --append -m unittest discover -s capstone/tests -p test_aux.py
           coverage report --fail-under=90
           coverage json -o coverage-python.json
           python3 - <<'PY'
@@ -109,18 +111,22 @@ jobs:
       - name: C fault infrastructure coverage
         run: |
           cmake --preset coverage
-          cmake --build build/coverage --target test_fault --parallel 2
+          cmake --build build/coverage --target test_fault taskd_config_api taskd --parallel 2
           ./build/coverage/bin/test_fault
+          ctest --test-dir build/coverage -R '^infra.taskd.config(-api)?$' --output-on-failure --no-tests=error
           gcov -b -c --json-format -o build/coverage/CMakeFiles/lsl_fault.dir/common/fault.c.o common/fault.c
+          gcov -b -c --json-format -o build/coverage/capstone/CMakeFiles/taskd_config.dir/src/config.c.o capstone/src/config.c
+          gcov -b -c --json-format -o build/coverage/capstone/CMakeFiles/taskd_config.dir/src/log.c.o capstone/src/log.c
           python3 - <<'PY'
           import gzip, json, pathlib
           files = [f for p in pathlib.Path('.').glob('*.gcov.json.gz')
                    for f in json.load(gzip.open(p))['files']]
-          f = next(f for f in files if f['file'].endswith('/common/fault.c'))
-          lines = f['lines']
-          branches = [b for line in lines for b in line.get('branches', [])]
-          line = sum(x['count'] > 0 for x in lines) / len(lines)
-          branch = sum(x['count'] > 0 for x in branches) / len(branches)
-          print('C line coverage:', line, 'C branch coverage:', branch)
-          assert line >= 0.90 and branch >= 0.80
+          for source in ('/common/fault.c', '/capstone/src/config.c', '/capstone/src/log.c'):
+              f = next(f for f in files if f['file'].endswith(source))
+              lines = f['lines']
+              branches = [b for line in lines for b in line.get('branches', [])]
+              line = sum(x['count'] > 0 for x in lines) / len(lines)
+              branch = sum(x['count'] > 0 for x in branches) / len(branches)
+              print(source, 'line coverage:', line, 'branch coverage:', branch)
+              assert line >= 0.90 and branch >= 0.80
           PY

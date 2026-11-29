@@ -16,7 +16,8 @@
     "test_get_and_pop_follow_size",
     "test_bounds_and_numeric_overflow",
     "test_realloc_failure_preserves_previous_ownership",
-    "test_repeated_create_and_destroy_under_instrumentation"
+    "test_repeated_create_and_destroy_under_instrumentation",
+    "test_binary_buffer_api_growth_failure_and_ownership"
   ],
   "capabilities": [
     "asan",

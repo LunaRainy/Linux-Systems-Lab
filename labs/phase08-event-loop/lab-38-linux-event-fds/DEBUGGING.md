@@ -1,8 +1,8 @@
 # 调试任务
 
-用strace -f -e trace=network,epoll_wait,epoll_ctl,read,write,close记录一条分片请求和一个断开连接。先标出实际返回值和所属fd，再提出状态机/所有权假设，用GDB断点或线程栈证伪。不要用延长sleep代替明确同步。
+先检查 `/proc/PID/task/TID/status` 的SigBlk，逐线程确认INT/TERM在worker创建前已被屏蔽；再用strace观察signalfd4、timerfd_create、timerfd_settime、eventfd2及8字节read/write。一次eventfd或timerfd读出的累计数可能大于1，分别记录通知次数和业务数量，不把聚合通知误判成丢任务。
 
-本阶段故障见../debug/README.md。记录观察、假设、证据、根因和修复后验证；不默认公开修复答案。
+阶段隔离故障见../debug/README.md。报告分别记录观察、假设、支持/反对证据、根因和修复后验证；不默认公开修复答案。
 
 ## Valgrind服务会话
 

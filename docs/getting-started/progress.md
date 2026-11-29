@@ -31,7 +31,7 @@ python3 tools/progress.py export --format json --output progress/reports/report.
 | REVIEW_PENDING | 已确认部分检查，或尚未执行最终 complete |
 | COMPLETED | 当前测试通过、知识检查与调试任务本人确认、报告本人确认且文件内容未变化，并显式执行 complete |
 
-`check` 运行 `python3 -m unittest discover -s LAB/tests -p acceptance.py -v`，设置 `LSL_BINARY` 为学生程序的绝对路径。非零返回、空测试集、跳过测试或超时均不能作为通过证据。CLI 不提供 `--passed` 等自行声明成功的入口。骨架退出 77 时，验收失败是正常的未完成状态。
+`check` 运行 `python3 -m unittest discover -s LAB/tests -p acceptance.py -v`，设置 `LSL_BINARY` 为学生程序的绝对路径。非零返回、空测试集、跳过测试、预期失败或超时均不能作为通过证据。CLI 不提供 `--passed` 等自行声明成功的入口。骨架退出 77 时，验收失败是正常的未完成状态。
 
 工具保存源码、头文件、测试、测试数据、元数据、公共基础设施、CMake 输入及可执行程序的 SHA-256 指纹。修改这些内容后，旧测试显示“可能失效”，完成数量会相应减少；应重新构建并运行 `check`。重新验证会清除之前的本人确认，防止把旧报告和检查套到新实现上。测试期间输入或程序变化时，结果不写入。编辑报告不影响核心测试，但会使原报告确认失效。
 

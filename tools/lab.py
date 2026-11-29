@@ -178,7 +178,9 @@ def main(argv=None):
             if selected is None:
                 raise ValueError('有效故障案例: ' + ', '.join(case['id'] for case in cases))
             build(preset, selected['target'])
-            run(['gdb', '--args', ROOT/'build'/preset/'debugging'/selected['target']])
+            # The diagnostic supervisor bounds time/RSS/output and reaps owned
+            # descendants even when a debugger gives an inferior another PGID.
+            run([sys.executable, ROOT/'debugging/reproduce.py', selected['id']])
             return 0
         if args.command == "bench":
             script = meta["path"] / "tests/bench.py"

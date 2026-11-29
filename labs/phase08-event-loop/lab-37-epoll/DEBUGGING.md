@@ -1,8 +1,8 @@
 # 调试任务
 
-用strace -f -e trace=network,epoll_wait,epoll_ctl,read,write,close记录一条分片请求和一个断开连接。先标出实际返回值和所属fd，再提出状态机/所有权假设，用GDB断点或线程栈证伪。不要用延长sleep代替明确同步。
+使用 `strace -f -e trace=epoll_wait,epoll_ctl,recvfrom,sendto,close` 观察ET批量帧。若只回复前几帧，先记录handler返回前最后一次recv返回值，验证是否真正到达EAGAIN；对照LT模式作为证据，不能以切换LT替代修复ET任务。记录fd关闭、代际失效与本轮事件数组的先后。
 
-本阶段故障见../debug/README.md。记录观察、假设、证据、根因和修复后验证；不默认公开修复答案。
+阶段隔离故障见../debug/README.md。报告分别记录观察、假设、支持/反对证据、根因和修复后验证；不默认公开修复答案。
 
 ## Valgrind服务会话
 

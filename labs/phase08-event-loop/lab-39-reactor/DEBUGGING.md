@@ -1,8 +1,8 @@
 # 调试任务
 
-用strace -f -e trace=network,epoll_wait,epoll_ctl,read,write,close记录一条分片请求和一个断开连接。先标出实际返回值和所属fd，再提出状态机/所有权假设，用GDB断点或线程栈证伪。不要用延长sleep代替明确同步。
+在连接注册、关闭、结果入队和loop分发结果处设断点，记录fd、generation与request_id，不依赖fd整数始终代表同一个连接。把旧连接断开后等待BARRIER完成，再核对新连接只收到自己的ID；这种外部压力测试仍须结合所有权审查，不能证明所有复用时序都已覆盖。Timer取消与已排队回调也要记录身份失效时刻。
 
-本阶段故障见../debug/README.md。记录观察、假设、证据、根因和修复后验证；不默认公开修复答案。
+阶段隔离故障见../debug/README.md。报告分别记录观察、假设、支持/反对证据、根因和修复后验证；不默认公开修复答案。
 
 ## Valgrind服务会话
 

@@ -40,12 +40,16 @@ make audit                       # 强制完整课程数量审计
 ```bash
 cmake -S labs/phase01-toolchain/lab-01-command-line -B build/standalone01 -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/standalone01
-ctest --test-dir build/standalone01 -L infrastructure --output-on-failure
+ctest --test-dir build/standalone01 -L infrastructure --output-on-failure --no-tests=error
 ```
 
 具体目录名以 `make list` 与 `lab.json` 为准。直接运行不带标签的 `ctest` 会同时执行基础设施及学生验收，初始失败是预期，但应读取具体诊断区分真实缺陷。CI 使用独立标签验证仓库，不把学生测试强制转成成功。
 
+需要配置文件或输入路径的任务，按 TASK.md 的完整参数直接执行 `./build/debug/bin/labXX ...`。`make run LAB=XX` 使用程序的无参数入口。
+
 CI 还执行 `ctest --test-dir build/debug -L '^contract$' --output-on-failure --no-tests=error`：实际运行每个实验的验收，初始骨架必须被拒绝，且测试框架不能导入失败或少执行声明的测试；源码已改为实现时则必须严格通过。这个标签报告的是“验收合同有效”，不把未实现代码标为实验通过，也不写学习进度。
+
+调试阶段的 `make debug` 默认通过受限监督器复现所选故障，GDB采用batch回溯，检测器使用私有构建。观察到原始故障不代表完成修复；交互式GDB命令见实验DEBUGGING文档。
 
 ## 学习方式
 

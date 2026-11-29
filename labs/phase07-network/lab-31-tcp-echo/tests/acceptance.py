@@ -56,10 +56,18 @@ def start_server(case, *args):
             os.killpg(process.pid,signal.SIGKILL)
         process.communicate(timeout=3)
     case.addCleanup(cleanup)
+    data=bytearray()
+    deadline=time.monotonic()+3
     with selectors.DefaultSelector() as selector:
         selector.register(process.stdout,selectors.EVENT_READ)
-        case.assertTrue(selector.select(3),'server did not publish bound ephemeral port')
-        ready = process.stdout.readline().split()
+        while b'\n' not in data and len(data)<1024:
+            remaining=deadline-time.monotonic()
+            case.assertGreater(remaining,0,'server readiness deadline exceeded')
+            case.assertTrue(selector.select(remaining),'server did not publish bound ephemeral port')
+            block=os.read(process.stdout.fileno(),1024-len(data))
+            if not block: break
+            data.extend(block)
+    ready=bytes(data).splitlines()[0].split() if data else []
     case.assertEqual(len(ready),2,'expected PORT N; TODO stub must fail acceptance')
     case.assertEqual(ready[0],b'PORT')
     port = int(ready[1])

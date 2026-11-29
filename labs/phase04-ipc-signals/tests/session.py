@@ -38,6 +38,8 @@ class Session:
                         error = "stderr still held by a descendant"
                     raise AssertionError(f"service exited before handshake: rc={self.process.returncode}, stderr={error}")
                 self.buffer.extend(chunk)
+                if len(self.buffer) > 65536:
+                    raise AssertionError("service handshake exceeded 65536 bytes")
         line, _, rest = self.buffer.partition(b"\n")
         self.buffer = bytearray(rest)
         return bytes(line + b"\n")

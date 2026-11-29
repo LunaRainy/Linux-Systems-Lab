@@ -40,5 +40,41 @@ class BufferAcceptance(Base):
     def test_repeated_create_and_destroy_under_instrumentation(self):
         for _ in range(32): self.assertEqual(self.script('resize 32\nresize 0\ndump\n')[-1]['data'],[])
 
+    def test_binary_buffer_api_growth_failure_and_ownership(self):
+        lab=Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix='lsl-buffer-api-') as directory:
+            base=Path(directory);source=base/'probe.c';binary=base/'probe'
+            source.write_text(r'''#include "lab27.h"
+#include <errno.h>
+#include <string.h>
+int main(void) {
+    struct lab27_buffer buffer={0};
+    if(lab27_buffer_init(&buffer,NULL)!=0) return 1;
+    if(lab27_buffer_append(&buffer,NULL,0)!=0 || buffer.size!=0) return 2;
+    const unsigned char first[]={0,255,7};
+    unsigned char next[2057]; memset(next,91,sizeof next);
+    if(lab27_buffer_append(&buffer,first,sizeof first)!=0 ||
+       lab27_buffer_append(&buffer,next,sizeof next)!=0) return 3;
+    if(buffer.size!=2060 || memcmp(buffer.data,first,sizeof first)!=0 ||
+       memcmp(buffer.data+sizeof first,next,sizeof next)!=0) return 4;
+    size_t old_size=buffer.size,old_capacity=buffer.capacity;
+    unsigned char *old_data=buffer.data;
+    if(lab27_buffer_reserve(&buffer,LAB27_BUFFER_MAX+1U)!=-1 || errno!=E2BIG ||
+       buffer.data!=old_data || buffer.size!=old_size || buffer.capacity!=old_capacity) return 5;
+    lab27_buffer_destroy(&buffer);
+    if(buffer.data!=NULL || buffer.size!=0 || buffer.capacity!=0) return 6;
+    struct lab27_alloc_plan failure={0,1};
+    if(lab27_buffer_init(&buffer,&failure)!=0) return 7;
+    if(lab27_buffer_append(&buffer,first,sizeof first)!=-1 || errno!=ENOMEM ||
+       buffer.data!=NULL || buffer.size!=0 || buffer.capacity!=0) return 8;
+    lab27_buffer_destroy(&buffer);
+    return 0;
+}
+''',encoding='utf-8')
+            compiled=subprocess.run([os.environ.get('CC','gcc'),'-std=c17','-Wall','-Wextra','-Wpedantic','-I',str(lab/'include'),str(source),str(lab/'src/module.c'),'-o',str(binary)],capture_output=True,timeout=20)
+            self.assertEqual(compiled.returncode,0,compiled.stderr)
+            result=subprocess.run([str(binary)],capture_output=True,timeout=8)
+            self.assertEqual(result.returncode,0,'binary buffer API contract failed: '+str(result))
+
 if __name__ == '__main__':
     unittest.main()

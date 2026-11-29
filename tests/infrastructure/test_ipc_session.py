@@ -48,6 +48,11 @@ class IpcSessionTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "timed out"):
             session.line(timeout=0.03)
 
+    def test_unbounded_line_is_rejected_before_capturing_unbounded_memory(self):
+        session = self.peer("import os; os.write(1,b'x'*65537)")
+        with self.assertRaisesRegex(AssertionError, "exceeded 65536"):
+            session.line()
+
     def test_closed_stdout_does_not_allow_unbounded_parent_wait(self):
         session = self.peer("import os,signal; os.close(1); signal.pause()")
         with self.assertRaises(subprocess.TimeoutExpired):

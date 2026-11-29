@@ -2,6 +2,8 @@
 branch = True
 include =
     */tools/*.py
+    */scripts/audit_delivery.py
+    */debugging/reproduce.py
     */tests/support.py
     */tests/session.py
     */tests/network.py
@@ -9,6 +11,8 @@ include =
     */tests/large.py
     */benchmarks/*.py
     */capstone/client/*.py
+    */capstone/tools/*.py
+    */capstone/tests/peer.py
 omit =
     */.local/*
     */build/*
