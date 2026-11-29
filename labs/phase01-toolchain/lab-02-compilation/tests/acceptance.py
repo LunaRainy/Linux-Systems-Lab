@@ -79,5 +79,26 @@ class CompilationAcceptance(unittest.TestCase):
                                     capture_output=True, timeout=5)
             self.assertEqual((result.returncode, result.stdout), (0, b"7\n"))
 
+    def test_transform_api_rejects_invalid_input_without_mutation(self):
+        with tempfile.TemporaryDirectory(prefix="lsl02-api-") as directory:
+            base = Path(directory)
+            probe = base / "probe.c"
+            probe.write_text('''#include "lab02.h"
+#include <errno.h>
+#include <stddef.h>
+int main(void) {
+    int output = 91;
+    if (lab02_transform(-1001, &output) != -1 || errno != EINVAL || output != 91) return 1;
+    errno = 0;
+    if (lab02_transform(1, NULL) != -1 || errno != EINVAL) return 2;
+    if (lab02_transform(1000, &output) != 0 || output != 3007) return 3;
+    return 0;
+}
+''', encoding="utf-8")
+            self.compile("-std=c17", "-O0", "-I", LAB / "include", probe,
+                         LAB / "src/transform.c", "-o", base / "probe")
+            result = subprocess.run([str(base / "probe")], capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 0, "module API contract failed: " + str(result))
+
 if __name__ == "__main__":
     unittest.main()

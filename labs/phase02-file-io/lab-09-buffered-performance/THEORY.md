@@ -4,11 +4,12 @@ stdio缓冲可合并多个小应用读取到较少内核读取，fread调用数�
 
 ```mermaid
 flowchart LR
-  U[用户态参数与缓冲] --> V[验证与获得资源]
-  V --> K[系统调用 / 内核对象]
-  K --> R[实际返回值与errno]
-  R --> S[更新状态或清理]
-  S --> U
+  APP[应用 fread 调用] --> BUF[libc 用户态缓冲]
+  BUF -->|缓冲不足时 read| CACHE[内核页缓存]
+  SYS[应用 read/pread] --> CACHE
+  CACHE -->|缺页/未命中| DISK[存储 I/O]
+  CLOCK[墙钟: 执行+等待] --> RECORD[真实测量记录]
+  CPU[进程 CPU: 执行时间] --> RECORD
 ```
 
 标准范围：核心文件描述符与目录接口主要来自POSIX；`/proc`、st_blocks单位、O_DIRECTORY及getrusage的RSS单位等须按Linux说明核验，不是ISO C通用保证。stdio与malloc属于ISO C库，但具体系统交互取决于实现。
@@ -17,4 +18,4 @@ flowchart LR
 
 工程应用是具有可审计错误路径的本地数据工具。符号链接、并发修改、空间耗尽和底层存储故障限制保证范围，不能把一次本机成功推广为所有文件系统的保证。
 
-资料：[Linux man-pages](https://man7.org/linux/man-pages/man2/pread.2.html)，[参考资料索引](../../../docs/references/README.md)。本地查询：`man fread 3`（按函数名及章节查询，如 `man 2 read`）。
+资料：[Linux man-pages](https://man7.org/linux/man-pages/man2/pread.2.html)，[参考资料索引](../../../docs/references/README.md)。本地查询：`man 3 fread`（按函数名及章节查询，如 `man 2 read`）。

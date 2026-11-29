@@ -80,7 +80,7 @@ class ModularBuildAcceptance(unittest.TestCase):
             for name in ("main.c.o", "parse.c.o", "arithmetic.c.o"):
                 self.assertEqual(before[name], after[name], name)
 
-    def test_public_header_dependency_and_release_behavior(self):
+    def test_public_header_dependency(self):
         with tempfile.TemporaryDirectory(prefix="lsl03-") as directory:
             base = Path(directory)
             source = self.copy_project(base)
@@ -95,12 +95,48 @@ class ModularBuildAcceptance(unittest.TestCase):
                 self.assertNotEqual(before[name], after[name], name)
             for name in ("parse.c.o", "arithmetic.c.o"):
                 self.assertEqual(before[name], after[name], name)
+    def test_debug_release_public_behavior(self):
+        with tempfile.TemporaryDirectory(prefix="lsl03-config-") as directory:
+            base = Path(directory)
+            source = self.copy_project(base)
+            build = base / "debug"
+            self.configure(source, build)
             release = base / "release"
             self.configure(source, release, "Release")
             for executable in (build / "bin/lab03", release / "bin/lab03"):
                 result = subprocess.run([str(executable), "add", "-3", "8"],
                                         capture_output=True, timeout=5)
                 self.assertEqual((result.returncode, result.stdout), (0, b"5\n"))
+
+    def test_module_output_ownership_and_buffer_boundary(self):
+        with tempfile.TemporaryDirectory(prefix="lsl03-api-") as directory:
+            base = Path(directory)
+            probe = base / "probe.c"
+            probe.write_text('''#include "parse.h"
+#include "arithmetic.h"
+#include "format.h"
+#include <errno.h>
+#include <string.h>
+int main(void) {
+    int32_t output = 37;
+    if (lab03_parse("1tail", &output) != -1 || errno != EINVAL || output != 37) return 1;
+    if (lab03_parse("-12", &output) != 0 || output != -12) return 2;
+    output = 37;
+    if (lab03_eval((enum lab03_operation)99, 1, 2, &output) != -1 ||
+        errno != EINVAL || output != 37) return 3;
+    struct guarded { char before; char buffer[2]; char after; } small = {'A', {'X','X'}, 'Z'};
+    if (lab03_format(small.buffer, sizeof small.buffer, 123) != -1 || errno != ENOSPC) return 4;
+    if (small.before != 'A' || small.after != 'Z') return 5;
+    char enough[16];
+    if (lab03_format(enough, sizeof enough, -15) != 4 || strcmp(enough, "-15\\n") != 0) return 6;
+    return 0;
+}
+''', encoding="utf-8")
+            self.command(os.environ.get("CC", "gcc"), "-std=c17", "-O0", "-I", LAB / "include",
+                         probe, LAB / "src/parse.c", LAB / "src/arithmetic.c", LAB / "src/format.c",
+                         "-o", base / "probe")
+            result = subprocess.run([str(base / "probe")], capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 0, "module API contract failed: " + str(result))
 
 if __name__ == "__main__":
     unittest.main()

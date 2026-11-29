@@ -15,7 +15,8 @@
     "test_missing_and_unknown_options",
     "test_numeric_validation_has_no_partial_output",
     "test_duplicate_options_rejected",
-    "test_length_limit_and_environment_independence"
+    "test_length_limit_and_environment_independence",
+    "test_output_failure_is_not_reported_as_success"
   ],
   "capabilities": [
     "asan",

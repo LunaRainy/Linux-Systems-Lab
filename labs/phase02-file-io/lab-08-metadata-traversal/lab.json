@@ -16,7 +16,9 @@
     "test_du_independent_logical_and_allocated_sums",
     "test_sparse_file_metadata_is_not_size_equals_blocks",
     "test_missing_and_denied_directories_are_errors",
-    "test_usage_and_non_directory_listing"
+    "test_usage_and_non_directory_listing",
+    "test_utf8_names_are_json_escaped_and_byte_sorted",
+    "test_depth_limit_reports_incomplete_traversal"
   ],
   "capabilities": [
     "asan",

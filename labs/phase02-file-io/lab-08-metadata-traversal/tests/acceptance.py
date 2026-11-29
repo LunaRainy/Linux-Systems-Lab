@@ -67,5 +67,23 @@ class MetadataAcceptance(Base):
         for args in ([],['unknown','x'],['ls']): self.error(args,2)
         with self.files(b'x') as (source,_): self.error(['ls',source],1)
 
+    def test_utf8_names_are_json_escaped_and_byte_sorted(self):
+        names = ['z', 'a"line\nbreak', '中文', 'é']
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            for name in names:
+                (base / name).write_bytes(b'x')
+            self.assertEqual([item['name'] for item in self.listing(base)],
+                             sorted(names, key=lambda item: item.encode('utf-8')))
+
+    def test_depth_limit_reports_incomplete_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            current = base
+            for _ in range(129):
+                current = current / 'd'
+                current.mkdir()
+            self.error(['du', base], 1)
+
 if __name__ == '__main__':
     unittest.main()

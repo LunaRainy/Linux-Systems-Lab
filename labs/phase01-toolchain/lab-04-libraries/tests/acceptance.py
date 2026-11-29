@@ -8,6 +8,7 @@ import unittest
 BINARY = Path(os.environ["LSL_BINARY"]).resolve()
 SHARED = BINARY.with_name("lab04_shared")
 LIBDIR = BINARY.parent.parent / "lib"
+LAB = Path(__file__).resolve().parents[1]
 
 class LibraryAcceptance(unittest.TestCase):
     def run_lab(self, *args, binary=BINARY, **kwargs):
@@ -52,6 +53,7 @@ class LibraryAcceptance(unittest.TestCase):
                 self.assertIn("$ORIGIN/../lib", result.stdout)
 
     def test_missing_shared_library_is_a_loader_failure(self):
+        self.assertTrue(SHARED.is_file(), "build target lab04_shared too")
         with tempfile.TemporaryDirectory(prefix="lsl04-") as directory:
             isolated = Path(directory) / "bin/lab04_shared"
             isolated.parent.mkdir()
@@ -63,6 +65,29 @@ class LibraryAcceptance(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout, b"")
             self.assertIn(b"liblab04_math.so", result.stderr)
+
+    def test_library_rejects_invalid_pointer_and_preserves_error_output(self):
+        with tempfile.TemporaryDirectory(prefix="lsl04-api-") as directory:
+            base = Path(directory)
+            probe = base / "probe.c"
+            probe.write_text('''#include "lab04.h"
+#include <errno.h>
+#include <stddef.h>
+int main(void) {
+    int output = 17;
+    if (lab04_scale(1000001, &output) != -1 || errno != EINVAL || output != 17) return 1;
+    errno = 0;
+    if (lab04_scale(1, NULL) != -1 || errno != EINVAL) return 2;
+    if (lab04_scale(-9, &output) != 0 || output != -18) return 3;
+    return 0;
+}
+''', encoding="utf-8")
+            result = subprocess.run([os.environ.get("CC", "gcc"), "-std=c17", "-I",
+                                     str(LAB / "include"), str(probe), str(LAB / "lib/scale.c"),
+                                     "-o", str(base / "probe")], capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            result = subprocess.run([str(base / "probe")], capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 0, "library API contract failed: " + str(result))
 
 if __name__ == "__main__":
     unittest.main()

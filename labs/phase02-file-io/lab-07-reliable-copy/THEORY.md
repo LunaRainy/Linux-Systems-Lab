@@ -4,11 +4,14 @@
 
 ```mermaid
 flowchart LR
-  U[用户态参数与缓冲] --> V[验证与获得资源]
-  V --> K[系统调用 / 内核对象]
-  K --> R[实际返回值与errno]
-  R --> S[更新状态或清理]
-  S --> U
+  S[打开源并 fstat] --> T[打开目标: 默认 O_CREAT/O_EXCL]
+  T --> I[已打开 fd 的 dev/ino 身份检查]
+  I -->|同对象| REJECT[拒绝并保留源内容]
+  I -->|不同且授权覆盖| TRUNC[ftruncate]
+  I -->|新建| COPY[有界缓冲循环]
+  TRUNC --> COPY
+  COPY -->|失败| CLEAN[关闭 fd; 清理本次新建的部分目标]
+  COPY -->|完成| DONE[检查关闭结果后成功]
 ```
 
 标准范围：核心文件描述符与目录接口主要来自POSIX；`/proc`、st_blocks单位、O_DIRECTORY及getrusage的RSS单位等须按Linux说明核验，不是ISO C通用保证。stdio与malloc属于ISO C库，但具体系统交互取决于实现。
@@ -17,4 +20,4 @@ flowchart LR
 
 工程应用是具有可审计错误路径的本地数据工具。符号链接、并发修改、空间耗尽和底层存储故障限制保证范围，不能把一次本机成功推广为所有文件系统的保证。
 
-资料：[Linux man-pages](https://man7.org/linux/man-pages/man2/open.2.html)，[参考资料索引](../../../docs/references/README.md)。本地查询：`man open 2`（按函数名及章节查询，如 `man 2 read`）。
+资料：[Linux man-pages](https://man7.org/linux/man-pages/man2/open.2.html)，[参考资料索引](../../../docs/references/README.md)。本地查询：`man 2 open`（按函数名及章节查询，如 `man 2 read`）。

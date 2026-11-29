@@ -4,11 +4,14 @@ rename在同一挂载文件系统内提供名字替换原子性，观察者不�
 
 ```mermaid
 flowchart LR
-  U[用户态参数与缓冲] --> V[验证与获得资源]
-  V --> K[系统调用 / 内核对象]
-  K --> R[实际返回值与errno]
-  R --> S[更新状态或清理]
-  S --> U
+  CREATE[同目录 mkstemp: 0600] --> W[完整写入临时文件]
+  W --> FS[fsync 临时文件]
+  FS --> RN[rename 替换名字]
+  RN --> DS[fsync 父目录]
+  DS --> SUCCESS[报告成功]
+  W -->|失败| CL[删除拥有的临时文件]
+  FS -->|失败| CL
+  RN -->|之后失败| LIMIT[报告可能已替换: 不能声称回滚]
 ```
 
 标准范围：核心文件描述符与目录接口主要来自POSIX；`/proc`、st_blocks单位、O_DIRECTORY及getrusage的RSS单位等须按Linux说明核验，不是ISO C通用保证。stdio与malloc属于ISO C库，但具体系统交互取决于实现。
@@ -17,4 +20,4 @@ flowchart LR
 
 工程应用是具有可审计错误路径的本地数据工具。符号链接、并发修改、空间耗尽和底层存储故障限制保证范围，不能把一次本机成功推广为所有文件系统的保证。
 
-资料：[Linux man-pages](https://man7.org/linux/man-pages/man2/fsync.2.html)，[参考资料索引](../../../docs/references/README.md)。本地查询：`man mkstemp 3`（按函数名及章节查询，如 `man 2 read`）。
+资料：[Linux man-pages](https://man7.org/linux/man-pages/man2/fsync.2.html)，[参考资料索引](../../../docs/references/README.md)。本地查询：`man 3 mkstemp`（按函数名及章节查询，如 `man 2 read`）。

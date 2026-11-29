@@ -56,5 +56,11 @@ class CommandLineAcceptance(unittest.TestCase):
         result = self.run_lab("--name", "portable", env=env, cwd="/tmp")
         self.assertEqual((result.returncode, result.stdout), (0, b"portable\n"))
 
+    def test_output_failure_is_not_reported_as_success(self):
+        with open("/dev/full", "wb") as sink:
+            result = subprocess.run([BINARY, "--name", "data"], stdout=sink,
+                                    stderr=subprocess.PIPE, timeout=5)
+        self.assertEqual(result.returncode, 1, result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

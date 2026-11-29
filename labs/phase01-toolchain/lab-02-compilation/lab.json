@@ -15,7 +15,8 @@
     "test_argument_count",
     "test_numeric_errors",
     "test_real_preprocessor_and_assembly_products",
-    "test_object_symbols_and_missing_definition_failure"
+    "test_object_symbols_and_missing_definition_failure",
+    "test_transform_api_rejects_invalid_input_without_mutation"
   ],
   "capabilities": [
     "asan",

@@ -15,7 +15,8 @@
     "test_usage_and_numeric_errors",
     "test_archive_and_shared_symbol_exports",
     "test_needed_entries_distinguish_linking_modes",
-    "test_missing_shared_library_is_a_loader_failure"
+    "test_missing_shared_library_is_a_loader_failure",
+    "test_library_rejects_invalid_pointer_and_preserves_error_output"
   ],
   "capabilities": [
     "asan",

@@ -15,7 +15,9 @@
     "test_missing_operand",
     "test_malformed_and_out_of_range_operand",
     "test_four_sources_and_incremental_implementation_change",
-    "test_public_header_dependency_and_release_behavior"
+    "test_public_header_dependency",
+    "test_debug_release_public_behavior",
+    "test_module_output_ownership_and_buffer_boundary"
   ],
   "capabilities": [
     "asan",
