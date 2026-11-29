@@ -1,0 +1,44 @@
+[
+  {
+    "name": "debug-infrastructure",
+    "verification_passed": true,
+    "expected_unimplemented_failure": false,
+    "exit_code": 0,
+    "summary": "100% tests passed, 0 tests failed out of 107"
+  },
+  {
+    "name": "debug-contracts",
+    "verification_passed": true,
+    "expected_unimplemented_failure": false,
+    "exit_code": 0,
+    "summary": "100% tests passed, 0 tests failed out of 50"
+  },
+  {
+    "name": "release-infrastructure",
+    "verification_passed": true,
+    "expected_unimplemented_failure": false,
+    "exit_code": 0,
+    "summary": "100% tests passed, 0 tests failed out of 107"
+  },
+  {
+    "name": "asan-infrastructure",
+    "verification_passed": true,
+    "expected_unimplemented_failure": false,
+    "exit_code": 0,
+    "summary": "100% tests passed, 0 tests failed out of 107"
+  },
+  {
+    "name": "tsan-threads",
+    "verification_passed": true,
+    "expected_unimplemented_failure": false,
+    "exit_code": 0,
+    "summary": "100% tests passed, 0 tests failed out of 8"
+  },
+  {
+    "name": "strict-acceptance",
+    "verification_passed": true,
+    "expected_unimplemented_failure": true,
+    "exit_code": 8,
+    "summary": "0% tests passed, 51 tests failed out of 51"
+  }
+]

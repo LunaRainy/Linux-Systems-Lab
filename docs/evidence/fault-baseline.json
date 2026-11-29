@@ -1,0 +1,177 @@
+[
+  {
+    "id": "f41-null",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f41-null\", \"tool\": \"gdb\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 51640}"
+    ]
+  },
+  {
+    "id": "f41-index",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f41-index\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 33804}"
+    ]
+  },
+  {
+    "id": "f41-stack",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f41-stack\", \"tool\": \"gdb\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 53184}"
+    ]
+  },
+  {
+    "id": "f41-argument",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f41-argument\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 33608}"
+    ]
+  },
+  {
+    "id": "f42-heap",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f42-heap\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 33880}"
+    ]
+  },
+  {
+    "id": "f42-stack",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f42-stack\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 33976}"
+    ]
+  },
+  {
+    "id": "f42-uaf",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f42-uaf\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 33992}"
+    ]
+  },
+  {
+    "id": "f42-double-free",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f42-double-free\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 33964}"
+    ]
+  },
+  {
+    "id": "f42-leak",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f42-leak\", \"tool\": \"valgrind\", \"exit\": 97, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 64824}"
+    ]
+  },
+  {
+    "id": "f42-integer",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f42-integer\", \"tool\": \"ubsan\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 700}"
+    ]
+  },
+  {
+    "id": "f43-fd-leak",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f43-fd-leak\", \"tool\": \"valgrind\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 61412}"
+    ]
+  },
+  {
+    "id": "f43-reopen",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f43-reopen\", \"tool\": \"strace\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 3348}"
+    ]
+  },
+  {
+    "id": "f43-blocked-read",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f43-blocked-read\", \"tool\": \"plain\", \"exit\": -9, \"termination\": \"timeout\", \"sampled_peak_rss_kib\": 948}"
+    ]
+  },
+  {
+    "id": "f43-zombie",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f43-zombie\", \"tool\": \"strace\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 4288}"
+    ]
+  },
+  {
+    "id": "f43-syscalls",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f43-syscalls\", \"tool\": \"strace\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 4252}"
+    ]
+  },
+  {
+    "id": "f44-race",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f44-race\", \"tool\": \"tsan\", \"exit\": 66, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 51620}"
+    ]
+  },
+  {
+    "id": "f44-deadlock",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f44-deadlock\", \"tool\": \"plain\", \"exit\": -9, \"termination\": \"timeout\", \"sampled_peak_rss_kib\": 944}"
+    ]
+  },
+  {
+    "id": "f44-condition",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f44-condition\", \"tool\": \"plain\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 944}"
+    ]
+  },
+  {
+    "id": "f44-lifetime",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f44-lifetime\", \"tool\": \"asan\", \"exit\": 1, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 39616}"
+    ]
+  },
+  {
+    "id": "f45-cpu",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f45-cpu\", \"tool\": \"plain\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 920}"
+    ]
+  },
+  {
+    "id": "f45-syscall",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f45-syscall\", \"tool\": \"strace\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 4288}"
+    ]
+  },
+  {
+    "id": "f45-allocation",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f45-allocation\", \"tool\": \"valgrind\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 64368}"
+    ]
+  },
+  {
+    "id": "f45-lock",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f45-lock\", \"tool\": \"plain\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 964}"
+    ]
+  },
+  {
+    "id": "f45-cache",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f45-cache\", \"tool\": \"plain\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 1300}"
+    ]
+  },
+  {
+    "id": "f45-busywait",
+    "status": 0,
+    "summary": [
+      "{\"case\": \"f45-busywait\", \"tool\": \"plain\", \"exit\": 0, \"termination\": \"exit\", \"sampled_peak_rss_kib\": 964}"
+    ]
+  }
+]

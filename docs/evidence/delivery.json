@@ -1,0 +1,15 @@
+{
+  "phases": 10,
+  "labs": 50,
+  "examples": 50,
+  "acceptance_tests": 369,
+  "lab_questions": 190,
+  "phase_questions": 121,
+  "hint_sets": 50,
+  "reports": 50,
+  "debug_cases": 25,
+  "phase_debug_tasks": 10,
+  "capstone": 1,
+  "issues": [],
+  "scope": "quantity audit only; semantic quality, runtime tests and learner completion are separate"
+}

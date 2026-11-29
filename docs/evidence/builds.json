@@ -1,0 +1,18 @@
+[
+  {
+    "preset": "tsan",
+    "passed": true
+  },
+  {
+    "preset": "asan",
+    "passed": true
+  },
+  {
+    "preset": "debug",
+    "passed": true
+  },
+  {
+    "preset": "release",
+    "passed": true
+  }
+]

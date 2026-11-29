@@ -1,0 +1,22 @@
+[
+  {
+    "source": "common/fault.c",
+    "line_percent": 100.0,
+    "branch_percent": 85.0
+  },
+  {
+    "source": "capstone/src/config.c",
+    "line_percent": 100.0,
+    "branch_percent": 95.48387096774194
+  },
+  {
+    "source": "capstone/src/log.c",
+    "line_percent": 100.0,
+    "branch_percent": 94.44444444444444
+  },
+  {
+    "source": "capstone/src/main.c",
+    "line_percent": 97.43589743589743,
+    "branch_percent": 90.0
+  }
+]
