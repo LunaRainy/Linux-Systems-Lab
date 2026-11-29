@@ -13,6 +13,13 @@
 - `common/fault.c` 和线程基础设施的 ASan/UBSan 初次执行通过；不是全课程 sanitizer 验证。
 - 5个实验34个验收方法已交付。初始骨架仍退出77，学生验收必须失败。
 - Markdownlint 0.17.2 初次基础文档检查通过；新增实验文档待重测。
+- `ctest --test-dir build/debug -L acceptance --output-on-failure`：5/5实验验收失败，日志包含明确77未实现状态；未把失败转换为成功。
+- 独立 TSan 构建的 `infra.threads` 实际通过（仅线程生命周期基础设施）。
+
+## Stage B / Phase02 实际结果
+
+- `make verify PHASE=02`：14/14通过（5示例、5骨架及4公共检查）。5实验共36个命名验收方法，另有独立1GiB长测试和性能脚本；数量以最后审计为准，尚未完成学生核心。
+- 性能脚本不会在校验字节数或checksum失败后报告有效性能。未运行1GiB学生复制或记录基准数据。
 
 ## 待执行
 

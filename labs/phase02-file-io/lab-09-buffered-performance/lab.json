@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "09",
+  "phase": "02",
+  "title": "缓冲 I/O 与文件性能",
+  "slug": "buffered-performance",
+  "prerequisites": [
+    "06"
+  ],
+  "example": "examples/lab09.c",
+  "example_expected": "example09:",
+  "tests": [
+    "test_modes_compute_same_independent_checksum",
+    "test_empty_file_counts_eof_call",
+    "test_unbuffered_call_accounting",
+    "test_measurement_fields_have_correct_domains",
+    "test_four_buffer_sizes_do_not_change_result",
+    "test_invalid_mode_buffer_and_arity",
+    "test_io_failure_is_not_a_zero_byte_success"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug",
+    "bench"
+  ]
+}

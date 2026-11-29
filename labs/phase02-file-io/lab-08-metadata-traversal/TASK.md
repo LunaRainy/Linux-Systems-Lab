@@ -1,0 +1,7 @@
+# 可验收任务
+
+实现 `lab08 ls DIRECTORY`：输出JSON数组，按原始文件名字节序排序，不含.和..；每项{name,type,size,blocks,mode}，type为file/directory/symlink/other，size为lstat的st_size、blocks为st_blocks、mode是权限低9位的整数。路径名测试限定UTF-8，不跟随符号链接。`lab08 du PATH` 输出JSON {logical_bytes,allocated_bytes,entries}；包括根条目及每个遍历条目，logical_bytes是每条lstat.st_size之和（包括目录与链接），allocated_bytes是st_blocks*512之和；本实验硬链接按目录条目计数，明确这与某些du默认去重语义不同。遇不可访问目录必须非零退出，不能悄悄漏项。成功0、用法2、访问/分配错误1。不得调用外部ls/du/find，不改变被遍历目录。限制最大条目100000和深度128，超限报错，防止无界资源使用。
+
+接口入口为 `int main(int argc, char **argv)`，项目头文件给出退出和所有权合同；学习者自行拆分核心函数。所有关键系统调用检查返回值，长度计算与动态分配检查溢出。允许标准库做参数转换/JSON格式化，不能用库封装绕过本实验的核心机制。
+
+测试边界见 `tests/acceptance.py`；未适用的并发及网络测试不计入本实验要求。资源泄漏必须通过进程内重复操作及Valgrind/strace补充检查，多次启动进程不能证明单进程无fd泄漏。

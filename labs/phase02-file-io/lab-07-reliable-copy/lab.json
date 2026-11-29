@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "07",
+  "phase": "02",
+  "title": "可靠文件复制工具",
+  "slug": "reliable-copy",
+  "prerequisites": [
+    "06"
+  ],
+  "example": "examples/lab07.c",
+  "example_expected": "example07:",
+  "tests": [
+    "test_binary_digest_across_block_boundaries",
+    "test_empty_copy_creates_empty_destination",
+    "test_existing_destination_requires_explicit_authority",
+    "test_aliases_rejected_before_truncation",
+    "test_invalid_buffer_and_arity",
+    "test_missing_source_does_not_create_destination",
+    "test_destination_directory_and_denied_source"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

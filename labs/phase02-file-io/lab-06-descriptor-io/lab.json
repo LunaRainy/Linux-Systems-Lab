@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "06",
+  "phase": "02",
+  "title": "文件描述符与基础 I/O",
+  "slug": "descriptor-io",
+  "prerequisites": [
+    "01"
+  ],
+  "example": "examples/lab06.c",
+  "example_expected": "example06:",
+  "tests": [
+    "test_binary_stream_has_no_encoding_transform",
+    "test_empty_file_is_clean_eof",
+    "test_seek_slice_and_eof_clamping",
+    "test_zero_length_does_not_emit_bytes",
+    "test_invalid_numbers_and_arity",
+    "test_open_failures_preserve_error_stream",
+    "test_repeated_reads_preserve_source"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "10",
+  "phase": "02",
+  "title": "可靠文件更新与持久化",
+  "slug": "atomic-update",
+  "prerequisites": [
+    "07",
+    "08"
+  ],
+  "example": "examples/lab10.c",
+  "example_expected": "example10:",
+  "tests": [
+    "test_create_new_target_and_secure_permissions",
+    "test_replace_existing_without_leftover_temporary_files",
+    "test_empty_update_and_input_preserved",
+    "test_input_failure_preserves_original_target",
+    "test_target_symlink_is_replaced_not_followed",
+    "test_kill_at_checkpoints_yields_old_or_complete_new",
+    "test_cleanup_does_not_follow_symlinks_or_remove_unrelated_files",
+    "test_invalid_checkpoint_or_arity"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}

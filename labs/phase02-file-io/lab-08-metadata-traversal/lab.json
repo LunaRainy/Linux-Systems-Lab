@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "08",
+  "phase": "02",
+  "title": "文件元数据与目录遍历",
+  "slug": "metadata-traversal",
+  "prerequisites": [
+    "06"
+  ],
+  "example": "examples/lab08.c",
+  "example_expected": "example08:",
+  "tests": [
+    "test_sorted_listing_with_exact_metadata",
+    "test_empty_directory_has_no_dot_entries",
+    "test_symlink_loop_is_an_entry_not_recursion",
+    "test_du_independent_logical_and_allocated_sums",
+    "test_sparse_file_metadata_is_not_size_equals_blocks",
+    "test_missing_and_denied_directories_are_errors",
+    "test_usage_and_non_directory_listing"
+  ],
+  "capabilities": [
+    "asan",
+    "valgrind",
+    "debug"
+  ]
+}
