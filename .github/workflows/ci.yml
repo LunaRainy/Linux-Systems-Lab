@@ -117,11 +117,12 @@ jobs:
           gcov -b -c --json-format -o build/coverage/CMakeFiles/lsl_fault.dir/common/fault.c.o common/fault.c
           gcov -b -c --json-format -o build/coverage/capstone/CMakeFiles/taskd_config.dir/src/config.c.o capstone/src/config.c
           gcov -b -c --json-format -o build/coverage/capstone/CMakeFiles/taskd_config.dir/src/log.c.o capstone/src/log.c
+          gcov -b -c --json-format -o build/coverage/capstone/CMakeFiles/taskd.dir/src/main.c.o capstone/src/main.c
           python3 - <<'PY'
           import gzip, json, pathlib
           files = [f for p in pathlib.Path('.').glob('*.gcov.json.gz')
                    for f in json.load(gzip.open(p))['files']]
-          for source in ('/common/fault.c', '/capstone/src/config.c', '/capstone/src/log.c'):
+          for source in ('/common/fault.c', '/capstone/src/config.c', '/capstone/src/log.c', '/capstone/src/main.c'):
               f = next(f for f in files if f['file'].endswith(source))
               lines = f['lines']
               branches = [b for line in lines for b in line.get('branches', [])]

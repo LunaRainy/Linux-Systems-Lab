@@ -212,14 +212,23 @@ class ProgressStore:
         _, item = self._lab(number)
         lab = item["path"]
         paths = set()
-        for directory in (lab / "src", lab / "include", lab / "tests", lab / "fixtures",
-                          self.root / "common", self.root / "include", self.root / "cmake"):
+        directories = [lab / "src", lab / "include", lab / "tests", lab / "fixtures",
+                       lab.parent / "tests", self.root / "tests", self.root / "tools",
+                       self.root / "common", self.root / "include", self.root / "cmake"]
+        build_inputs = [lab / "lab.json", lab / "CMakeLists.txt", self.root / "CMakeLists.txt",
+                        self.root / "CMakePresets.json"]
+        if item["phase"] == "10":
+            capstone = self.root / "capstone"
+            directories.extend(capstone / name for name in
+                               ("src", "include", "common", "tests", "tools", "cmake", "config"))
+            build_inputs.extend(path for path in capstone.glob("*")
+                                if path.is_file() and path.suffix != ".md")
+        for directory in directories:
             if directory.exists():
                 paths.update(path for path in directory.rglob("*") if path.is_file()
                              and "__pycache__" not in path.parts
                              and path.suffix not in (".pyc", ".gcda", ".gcno"))
-        for path in (lab / "lab.json", lab / "CMakeLists.txt", self.root / "CMakeLists.txt",
-                     self.root / "CMakePresets.json"):
+        for path in build_inputs:
             if path.is_file():
                 paths.add(path)
         digest = hashlib.sha256()

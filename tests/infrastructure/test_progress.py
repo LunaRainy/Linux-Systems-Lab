@@ -35,11 +35,11 @@ class ProgressTests(unittest.TestCase):
         self.executor = mock.Mock(side_effect=lambda *args: self.outcome.copy())
         self.store = progress.ProgressStore(self.root, self.executor)
 
-    def make_lab(self, number, prerequisites):
-        lab = self.root / "labs" / "phase01-tools" / f"lab-{number}-fixture"
+    def make_lab(self, number, prerequisites, phase="01"):
+        lab = self.root / "labs" / f"phase{phase}-tools" / f"lab-{number}-fixture"
         for name in ("src", "include", "tests", "fixtures"):
             (lab / name).mkdir(parents=True)
-        metadata = {"id": number, "phase": "01", "title": f"实验 {number}",
+        metadata = {"id": number, "phase": phase, "title": f"实验 {number}",
                     "prerequisites": prerequisites}
         (lab / "lab.json").write_text(json.dumps(metadata), encoding="utf-8")
         (lab / "CMakeLists.txt").write_text("# Build contract\n", encoding="utf-8")
@@ -150,6 +150,60 @@ class ProgressTests(unittest.TestCase):
         self.passed()
         header.write_text("new")
         self.assertTrue(self.store.status("01")["test_stale"])
+
+    def test_phase_shared_acceptance_helper_change_marks_result_stale(self):
+        helper=self.lab.parent/"tests"/"helper.py"
+        helper.parent.mkdir()
+        helper.write_text("expected = 1\n")
+        self.passed()
+        saved=self.store.path.read_bytes()
+        helper.write_text("expected = 2\n")
+        self.assertTrue(self.store.status("01")["test_stale"])
+        self.assertEqual(self.store.path.read_bytes(),saved)
+
+    def test_root_test_support_change_marks_result_stale(self):
+        helper=self.root/"tests"/"support.py"
+        helper.parent.mkdir()
+        helper.write_text("OUTPUT_LIMIT = 1024\n")
+        self.passed()
+        helper.write_text("OUTPUT_LIMIT = 2048\n")
+        self.assertTrue(self.store.status("01")["test_stale"])
+
+    def test_root_detection_tool_change_marks_result_stale(self):
+        helper=self.root/"tools"/"check_contract.py"
+        helper.parent.mkdir()
+        helper.write_text("required_cases = 6\n")
+        self.passed()
+        helper.write_text("required_cases = 7\n")
+        self.assertTrue(self.store.status("01")["test_stale"])
+
+    def test_phase10_capstone_shared_source_change_marks_result_stale(self):
+        self.make_lab("46",[],phase="10")
+        helper=self.root/"capstone"/"src"/"config.c"
+        helper.parent.mkdir(parents=True)
+        helper.write_text("int limit = 128;\n")
+        store=progress.ProgressStore(self.root,self.executor)
+        store.check("46",self.binary)
+        helper.write_text("int limit = 256;\n")
+        self.assertTrue(store.status("46")["test_stale"])
+
+    def test_phase10_capstone_shared_config_change_marks_result_stale(self):
+        self.make_lab("46",[],phase="10")
+        config=self.root/"capstone"/"config.ini"
+        config.parent.mkdir()
+        config.write_text("[server]\nworkers=4\n")
+        store=progress.ProgressStore(self.root,self.executor)
+        store.check("46",self.binary)
+        config.write_text("[server]\nworkers=8\n")
+        self.assertTrue(store.status("46")["test_stale"])
+
+    def test_capstone_changes_do_not_invalidate_unrelated_phase01(self):
+        helper=self.root/"capstone"/"src"/"config.c"
+        helper.parent.mkdir(parents=True)
+        helper.write_text("int limit = 128;\n")
+        self.passed()
+        helper.write_text("int limit = 256;\n")
+        self.assertFalse(self.store.status("01")["test_stale"])
 
     def test_test_change_invalidates_test(self):
         self.passed()
