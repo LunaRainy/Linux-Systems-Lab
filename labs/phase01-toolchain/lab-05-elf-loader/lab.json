@@ -24,5 +24,12 @@
     "valgrind",
     "debug"
   ],
-  "schema_version": 1
+  "schema_version": 1,
+  "valgrind_probe": {
+    "args": [
+      "inspect",
+      "{binary}"
+    ],
+    "stdin": ""
+  }
 }

@@ -24,5 +24,12 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "ls",
+      "{tmp}"
+    ],
+    "stdin": ""
+  }
 }

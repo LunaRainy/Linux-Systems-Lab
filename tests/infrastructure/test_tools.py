@@ -115,7 +115,7 @@ class CommandTests(unittest.TestCase):
         self.output.enter_context(contextlib.redirect_stdout(io.StringIO()))
         self.output.enter_context(contextlib.redirect_stderr(io.StringIO()))
         self.addCleanup(self.output.close)
-        self.meta = dict(path=ROOT, title="fixture", prerequisites=[], phase="01", capabilities=["asan", "tsan", "valgrind", "debug", "bench"])
+        self.meta = dict(path=ROOT, title="fixture", prerequisites=[], phase="01", capabilities=["asan", "tsan", "valgrind", "debug", "bench"], valgrind_probe=dict(args=[],stdin=''))
         self.output.enter_context(patch.object(lab, "catalog", return_value={"01": self.meta}))
         self.run = self.output.enter_context(patch.object(lab, "run"))
         self.build = self.output.enter_context(patch.object(lab, "build"))
@@ -170,6 +170,23 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(lab.main(["valgrind", "--lab", "01", "--preset", "asan"]), 1)
         self.assertEqual(lab.main(["valgrind", "--lab", "01"]), 0)
         self.assertEqual(self.run.call_args.args[0][0], "valgrind")
+
+    def test_valgrind_missing_driver_is_explicit_error(self):
+        del self.meta['valgrind_probe']
+        self.assertEqual(lab.main(['valgrind', '--lab', '01']), 1)
+        self.run.assert_not_called()
+
+    def test_valgrind_invalid_driver_types_rejected(self):
+        for probe in ({},dict(args=[3]),dict(args=[],stdin=3)):
+            self.meta['valgrind_probe'] = probe
+            self.assertEqual(lab.main(['valgrind','--lab','01']),1)
+        self.run.assert_not_called()
+
+    def test_valgrind_input_and_temporary_outputs(self):
+        self.meta['valgrind_probe'] = dict(args=['--source','{tmp}/input','{tmp}/output'],stdin='dump\n')
+        self.assertEqual(lab.main(['valgrind','--lab','01']),0)
+        self.assertEqual(self.run.call_args.kwargs['input'],b'dump\n')
+        self.assertFalse(self.run.call_args.kwargs['cwd'].exists(),'probe directory must be cleaned')
 
     def test_benchmark_missing_is_error(self):
         self.assertEqual(lab.main(["bench", "--lab", "01"]), 1)

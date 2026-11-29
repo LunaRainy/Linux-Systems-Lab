@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,9 +83,9 @@ def audit(root=ROOT, complete=False, phase=None):
     return labs
 
 
-def run(command, cwd=ROOT, env=None):
+def run(command, cwd=ROOT, env=None, input=None):
     print("+ " + " ".join(map(str, command)), flush=True)
-    subprocess.run(list(map(str, command)), cwd=cwd, env=env, check=True, timeout=900)
+    subprocess.run(list(map(str, command)), cwd=cwd, env=env, input=input, check=True, timeout=900)
 
 
 def configure(preset):
@@ -168,7 +169,8 @@ def main(argv=None):
             return 0
         preset = args.command if args.command in ("asan", "tsan") else args.preset
         if args.command in ("asan", "tsan", "valgrind", "debug", "bench") and args.command not in meta["capabilities"]:
-            raise ValueError(f"Lab {lab_id} 不支持 {args.command}，适用工具: {meta['capabilities']}")
+            reason = meta.get(args.command + "_reason", f"适用工具: {meta['capabilities']}")
+            raise ValueError(f"Lab {lab_id} 不支持自动 {args.command}：{reason}")
         if args.command == "bench":
             script = meta["path"] / "tests/bench.py"
             if not script.is_file():
@@ -185,7 +187,16 @@ def main(argv=None):
         elif args.command == "valgrind":
             if preset in ("asan", "tsan"):
                 raise ValueError("Valgrind 需要独立的 debug/release 构建")
-            run(["valgrind", "--leak-check=full", "--errors-for-leak-kinds=definite", "--error-exitcode=1", binary])
+            probe = meta.get('valgrind_probe')
+            if not isinstance(probe, dict) or not isinstance(probe.get('args'), list) or not all(isinstance(x, str) for x in probe['args']) or not isinstance(probe.get('stdin', ''), str):
+                raise ValueError('本实验缺少有限的内存检测输入；请按 DEBUGGING.md 用客户端驱动服务后正常退出')
+            with tempfile.TemporaryDirectory(prefix='lsl-valgrind-') as directory:
+                temporary = Path(directory)
+                (temporary/'input').write_bytes(b'sample\x00data\n')
+                values = dict(tmp=str(temporary), root=str(ROOT), binary=str(binary), tag=temporary.name)
+                arguments = [part.format(**values) for part in probe['args']]
+                data = probe.get('stdin', '').encode('utf-8')
+                run(["valgrind", "--leak-check=full", "--trace-children=yes", "--errors-for-leak-kinds=definite", "--error-exitcode=1", binary, *arguments], cwd=temporary, input=data)
         elif args.command in ("test", "asan", "tsan"):
             environment = dict(os.environ, LSL_BINARY=str(binary))
             run([sys.executable, meta["path"] / "tests/acceptance.py"], env=environment)

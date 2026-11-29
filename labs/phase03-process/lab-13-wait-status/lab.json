@@ -24,5 +24,14 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--repeat",
+      "3",
+      "--exit",
+      "7"
+    ],
+    "stdin": ""
+  }
 }

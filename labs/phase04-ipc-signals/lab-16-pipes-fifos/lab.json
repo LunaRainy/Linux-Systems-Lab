@@ -25,5 +25,13 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "pipe",
+      "{tmp}/input",
+      "{tmp}/output"
+    ],
+    "stdin": ""
+  }
 }

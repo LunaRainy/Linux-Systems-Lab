@@ -22,7 +22,7 @@
   ],
   "capabilities": [
     "asan",
-    "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_reason": "长时间服务需要外部客户端和SIGTERM；请按DEBUGGING.md手动运行Valgrind、客户端和正常退出。"
 }

@@ -26,5 +26,11 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--batch"
+    ],
+    "stdin": "/bin/echo valgrind-shell-probe\nexit 0\n"
+  }
 }

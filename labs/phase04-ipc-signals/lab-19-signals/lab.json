@@ -22,5 +22,11 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--pipe-check"
+    ],
+    "stdin": ""
+  }
 }

@@ -22,5 +22,12 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "read",
+      "{tmp}/input"
+    ],
+    "stdin": ""
+  }
 }

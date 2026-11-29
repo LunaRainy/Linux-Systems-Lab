@@ -24,5 +24,14 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--children",
+      "2",
+      "--output",
+      "{tmp}/fork-output"
+    ],
+    "stdin": ""
+  }
 }

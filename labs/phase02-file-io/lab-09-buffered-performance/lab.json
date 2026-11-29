@@ -23,5 +23,13 @@
     "valgrind",
     "debug",
     "bench"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "sys",
+      "{tmp}/input",
+      "4096"
+    ],
+    "stdin": ""
+  }
 }

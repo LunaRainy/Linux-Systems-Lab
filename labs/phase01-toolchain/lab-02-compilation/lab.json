@@ -23,5 +23,11 @@
     "valgrind",
     "debug"
   ],
-  "schema_version": 1
+  "schema_version": 1,
+  "valgrind_probe": {
+    "args": [
+      "0"
+    ],
+    "stdin": ""
+  }
 }

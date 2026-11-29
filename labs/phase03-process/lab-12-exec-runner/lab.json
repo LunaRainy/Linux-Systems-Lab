@@ -24,5 +24,13 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--",
+      "/bin/echo",
+      "valgrind-exec-probe"
+    ],
+    "stdin": ""
+  }
 }

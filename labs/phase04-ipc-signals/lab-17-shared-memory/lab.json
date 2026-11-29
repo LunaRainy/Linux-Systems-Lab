@@ -24,5 +24,14 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "--name",
+      "/lsl17-vg-{tag}",
+      "--input",
+      "{tmp}/input"
+    ],
+    "stdin": ""
+  }
 }

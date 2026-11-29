@@ -21,5 +21,15 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [
+      "sem",
+      "--count",
+      "100",
+      "--capacity",
+      "2"
+    ],
+    "stdin": ""
+  }
 }

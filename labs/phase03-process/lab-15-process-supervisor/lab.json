@@ -23,5 +23,9 @@
     "asan",
     "valgrind",
     "debug"
-  ]
+  ],
+  "valgrind_probe": {
+    "args": [],
+    "stdin": "start probe 0 10 5000 /bin/true\nwait\nquit\n"
+  }
 }
