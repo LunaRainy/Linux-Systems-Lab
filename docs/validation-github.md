@@ -19,4 +19,8 @@
 
 修复后本机WSL实际通过：GCC C17及 `-Wall -Wextra -Wpedantic -Werror` 编译运行example20，输出 `unix stream bytes=3`；IPC相关13项测试连续6轮通过；完整Python基础设施251项通过；交付数量审计零问题；458份Markdown零lint错误；`git diff --check`通过。新回归明确验证ENOENT/ESRCH可接受，而仍运行状态与权限异常仍会失败。
 
-修复随下一提交推送并重新运行完整远程矩阵，状态以[GitHub Actions](https://github.com/LunaRainy/Linux-Systems-Lab/actions)为准。未完成的检查不能记为通过，辅助基础设施通过也不代表学生实验或Taskd核心已实现。
+提交 `f9f923a` 推送后，[第二轮完整远程矩阵](https://github.com/LunaRainy/Linux-Systems-Lab/actions/runs/46635162097)中覆盖率通过，GCC两个系统矩阵、Markdown、ASan/UBSan、TSan也通过。Clang继续编译后在 `capstone/src/config.c` 的可变参数错误信息辅助函数报 `-Wformat-nonliteral`；新增GCC/Clang条件保护的printf格式属性，使编译器识别该函数的格式参数和变参，并检查调用点，没有关闭格式警告。[第二轮任务快照](evidence/github-ci-second.json)保留真实结果。
+
+格式属性补丁在WSL GCC11.4以C17、`-Wformat=2 -Werror`单独编译通过；全新 `/tmp` 独立CMake Debug构建Taskd及测试目标成功，配置API与配置CLI两项CTest通过（其中Python配置测试49项）。根Debug目录相同目标和两项CTest也通过。
+
+后续完整远程矩阵状态以[GitHub Actions](https://github.com/LunaRainy/Linux-Systems-Lab/actions)为准。未完成的检查不能记为通过，辅助基础设施通过也不代表学生实验或Taskd核心已实现。

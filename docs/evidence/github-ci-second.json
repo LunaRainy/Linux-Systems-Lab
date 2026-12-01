@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-01",
+  "repository": "LunaRainy/Linux-Systems-Lab",
+  "commit": "f9f923a0ac59b6d340cfd31def61789c3733f65c",
+  "run_url": "https://github.com/LunaRainy/Linux-Systems-Lab/actions/runs/46635162097",
+  "jobs": [
+    {
+      "id": 142599616684,
+      "name": "markdown",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142599616918,
+      "name": "ubuntu-24.04 / gcc",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142599616992,
+      "name": "asan-ubsan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142599617002,
+      "name": "ubuntu-24.04 / clang",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 142599617092,
+      "name": "coverage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142599617094,
+      "name": "ubuntu-22.04 / clang",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 142599617170,
+      "name": "tsan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142599617417,
+      "name": "ubuntu-22.04 / gcc",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observed_failure": {
+    "file": "capstone/src/config.c",
+    "line": 14,
+    "diagnostic": "-Werror,-Wformat-nonliteral: format string is not a string literal in vsnprintf inside failure()"
+  }
+}

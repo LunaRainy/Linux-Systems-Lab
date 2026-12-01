@@ -6,6 +6,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((format(printf, 3, 4)))
+#endif
+static int failure(char *error, size_t capacity, const char *format, ...);
+
 static int failure(char *error, size_t capacity, const char *format, ...)
 {
     if (error != NULL && capacity > 0) {
