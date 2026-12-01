@@ -8,12 +8,13 @@
 int main(void)
 {
     int fd[2];
+    const char message[] = "abc";
     char bytes[3];
     if (socketpair(AF_UNIX, SOCK_STREAM, 0, fd) == -1) { perror("socketpair"); return 1; }
     int status = 1;
     size_t offset = 0;
     while (offset < 3) {
-        ssize_t sent = send(fd[0], "abc" + offset, 3 - offset, 0);
+        ssize_t sent = send(fd[0], message + offset, 3 - offset, 0);
         if (sent == -1 && errno == EINTR) continue;
         if (sent <= 0) { fputs("send failed/zero\n", stderr); goto done; }
         offset += (size_t)sent;

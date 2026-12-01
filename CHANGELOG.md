@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-01 — GitHub同步
+
+- 用户明确授权后首次推送完整课程及提交历史至GitHub main。
+- 根据首次远程CI诊断修复Clang示例兼容性及进程回收测试的procfs竞态。
+- 远程地址更新为GitHub返回的规范地址 `LunaRainy/Linux-Systems-Lab`。
+- 远程检查证据见 [上传验证记录](docs/validation-github.md)，未发布Release。
+
 ## 0.1.0 — 本地课程建设记录
 
 - 从空仓库建立分阶段 Linux 系统编程课程。
@@ -9,4 +16,4 @@
 - 提供Taskd核心骨架、已验证配置/日志辅助、协议客户端、基准驱动及严格综合验收。
 - 完成50个独立构建与四种全仓构建，保留原始严格验收的未实现失败状态。
 
-具体交付及实际运行证据见 ROADMAP.md 与 docs/validation.md。版本尚未发布，未向远程推送。
+具体交付及实际运行证据见 ROADMAP.md 与 docs/validation.md。此节记录首次本地交付；后续远程同步见上方记录。版本尚未发布。

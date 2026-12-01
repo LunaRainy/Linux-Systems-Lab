@@ -22,4 +22,4 @@
 
 学习者下一步从Lab01开始，独立完成核心、知识检查、调试任务和报告。综合课程验收使用 `make acceptance`，Taskd另提供30分钟长测试与真实性能矩阵；未完成核心时没有运行或编造这些结果。
 
-环境后续验证：本机Clang/perf不可用，Ubuntu24.04及Clang矩阵已配置于GitHub Actions但尚未远程运行。按原始要求未推送或发布版本。需要在对应环境实际执行后补充结果；不能把配置存在当作CI已通过。
+2026-12-01：用户明确授权上传后，已将全部本地提交推送至[GitHub main](https://github.com/LunaRainy/Linux-Systems-Lab)。原 `xuan511` 地址已由GitHub重定向至 `LunaRainy`，本地origin同步使用新地址。远程CI实际结果及后续修复见[上传验证记录](docs/validation-github.md)。尚未发布版本；本机perf仍未验证。

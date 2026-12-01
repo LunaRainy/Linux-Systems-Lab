@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-01",
+  "repository": "LunaRainy/Linux-Systems-Lab",
+  "commit": "951b1eaae9d9d7e9abf3f13e2ab8b71147ed53f6",
+  "run_url": "https://github.com/LunaRainy/Linux-Systems-Lab/actions/runs/46634420267",
+  "jobs": [
+    {
+      "id": 142597061682,
+      "name": "tsan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142597062012,
+      "name": "ubuntu-24.04 / clang",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 142597062045,
+      "name": "asan-ubsan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142597062065,
+      "name": "markdown",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142597062082,
+      "name": "ubuntu-24.04 / gcc",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142597062129,
+      "name": "ubuntu-22.04 / gcc",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142597062164,
+      "name": "ubuntu-22.04 / clang",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 142597062810,
+      "name": "coverage",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "observed_failures": [
+    {
+      "jobs": [
+        "ubuntu-22.04 / clang",
+        "ubuntu-24.04 / clang"
+      ],
+      "file": "examples/lab20.c",
+      "line": 16,
+      "diagnostic": "-Werror,-Wstring-plus-int: adding size_t to a string does not append to the string"
+    },
+    {
+      "job": "coverage",
+      "test": "test_descendant_cannot_keep_running_after_parent_exits",
+      "file": "tests/infrastructure/test_ipc_session.py",
+      "line": 125,
+      "diagnostic": "ProcessLookupError: [Errno 3] No such process while reading /proc/<pid>/stat"
+    }
+  ]
+}

@@ -22,6 +22,26 @@ if sys.platform.startswith("linux"):
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "IPC harness requires Linux resource/process APIs")
 class IpcSessionTests(unittest.TestCase):
+    def assert_exited_or_zombie(self, child):
+        # /proc can disappear even after opening stat when init reaps an orphan.
+        try:
+            stat = Path(f"/proc/{child}/stat").read_text()
+        except (FileNotFoundError, ProcessLookupError):
+            return
+        self.assertIn(stat.rsplit(")", 1)[1].split()[0], ("Z", "X"))
+
+    def test_procfs_reap_race_accepts_only_exit_or_missing_process(self):
+        for error in (FileNotFoundError, ProcessLookupError):
+            with self.subTest(error=error.__name__), \
+                    patch.object(Path, "read_text", side_effect=error):
+                self.assert_exited_or_zombie(123)
+        with patch.object(Path, "read_text", return_value="123 (peer) S 1"):
+            with self.assertRaises(AssertionError):
+                self.assert_exited_or_zombie(123)
+        with patch.object(Path, "read_text", side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                self.assert_exited_or_zombie(123)
+
     def peer(self, script):
         session = ipc.Session([sys.executable, "-c", script])
         self.addCleanup(session.close)
@@ -120,10 +140,7 @@ class IpcSessionTests(unittest.TestCase):
             kill.assert_called_once_with(session.process.pid, signal.SIGKILL)
             # An orphan may briefly remain a zombie until init reaps it; that
             # is not a live process retaining a runnable service or descriptors.
-            stat = Path(f"/proc/{child}/stat")
-            if stat.exists():
-                state = stat.read_text().rsplit(")", 1)[1].split()[0]
-                self.assertIn(state, ("Z", "X"))
+            self.assert_exited_or_zombie(child)
 
     def test_sanitizer_path_selects_explicit_address_space_exemption(self):
         with patch.object(ipc.subprocess, "Popen") as popen, \
