@@ -5,6 +5,7 @@
 - 用户明确授权后首次推送完整课程及提交历史至GitHub main。
 - 根据首次远程CI诊断修复Clang示例兼容性及进程回收测试的procfs竞态。
 - 补充配置错误信息辅助函数的printf格式属性，保留严格格式检查。
+- 代码提交 `7d075e0` 实际通过全部8项远程CI任务，包含两个Ubuntu版本的GCC/Clang矩阵。
 - 远程地址更新为GitHub返回的规范地址 `LunaRainy/Linux-Systems-Lab`。
 - 远程检查证据见 [上传验证记录](docs/validation-github.md)，未发布Release。
 

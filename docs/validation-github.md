@@ -23,4 +23,11 @@
 
 格式属性补丁在WSL GCC11.4以C17、`-Wformat=2 -Werror`单独编译通过；全新 `/tmp` 独立CMake Debug构建Taskd及测试目标成功，配置API与配置CLI两项CTest通过（其中Python配置测试49项）。根Debug目录相同目标和两项CTest也通过。
 
-后续完整远程矩阵状态以[GitHub Actions](https://github.com/LunaRainy/Linux-Systems-Lab/actions)为准。未完成的检查不能记为通过，辅助基础设施通过也不代表学生实验或Taskd核心已实现。
+## 完整远程验证通过
+
+代码提交 `7d075e0f8255230c8e4005a3cb83bc2b19ee8396` 的[第三轮GitHub Actions](https://github.com/LunaRainy/Linux-Systems-Lab/actions/runs/46635603358)已实际完成，结论为success，8/8任务通过：
+
+- Ubuntu22.04与Ubuntu24.04分别使用GCC、Clang，共4项矩阵，完成Debug严格构建、基础设施、真实验收合同、Release构建及Python基础设施测试。
+- Markdown、ASan/UBSan、TSan、Python与C覆盖率，共4项独立任务。
+
+[成功任务快照](evidence/github-ci-success.json)记录对应提交与任务ID。此记录之后的提交仅整理远程验证证据；最新运行状态见[GitHub Actions](https://github.com/LunaRainy/Linux-Systems-Lab/actions)。未完成的检查不能记为通过，辅助基础设施通过也不代表学生实验或Taskd核心已实现。

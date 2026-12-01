@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-01",
+  "repository": "LunaRainy/Linux-Systems-Lab",
+  "commit": "7d075e0f8255230c8e4005a3cb83bc2b19ee8396",
+  "run_url": "https://github.com/LunaRainy/Linux-Systems-Lab/actions/runs/46635603358",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 142601143937,
+      "name": "coverage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144422,
+      "name": "tsan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144434,
+      "name": "ubuntu-24.04 / clang",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144456,
+      "name": "markdown",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144566,
+      "name": "ubuntu-22.04 / gcc",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144616,
+      "name": "ubuntu-24.04 / gcc",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144661,
+      "name": "asan-ubsan",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 142601144666,
+      "name": "ubuntu-22.04 / clang",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Repository infrastructure; learner cores remain TODO and their strict acceptance is not claimed to pass."
+}
